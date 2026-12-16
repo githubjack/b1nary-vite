@@ -1,0 +1,156 @@
+/* Design tokens. Master reference: references/Design.md.
+   Light is the default; dark is [data-theme="dark"] on <html>.
+   Pages that tune a token re-point it under [data-page]. */
+
+:root {
+  --surface: #f2f0ec;
+  --surface-alt: #eae7e1;
+  --surface-raised: #fbfaf7;
+  --surface-inverse: #0a0a0a;
+  --ink: #2b2622;
+  --ink-soft: #2b2622;
+  --ink-muted: color-mix(in srgb, #2b2622 80%, var(--surface));
+  --ink-inverse: #f2f0ec;
+  --line: rgba(10, 10, 10, 0.14);
+  --line-control: #9ca3af;
+  --highlight: #ffffff;
+  --shade: rgba(10, 10, 10, 0.12);
+  --signal-solid: #0e0e0e;
+  --on-signal: #f2f0ec;
+  --signal-wash: rgba(14, 14, 14, 0.16);
+  --focus: #0e0e0e;
+  --neu-raised: none;
+  --neu-raised-sm: inset 0 0 0 1px var(--line);
+  --neu-pressed: inset 0 0 0 1px var(--line);
+  --neu-float: inset 0 0 0 1px var(--ink);
+  --signal-glow: 0 0 0 1px rgba(103, 253, 90, 0.55), 0 0 24px rgba(103, 253, 90, 0.45);
+  --space-sm: 4px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 16px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+  --space-6xl: 80px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-pill: 999px;
+  --dur-flip: 120ms;
+  --dur-move: 240ms;
+  --dur-scene: 640ms;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-pixel: "Departure Mono", "JetBrains Mono", ui-monospace, monospace;
+  --bn-ease: cubic-bezier(.2, .8, .2, 1);
+  --bn-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus);
+  color-scheme: light;
+  --off-white: var(--tone);
+  --near-black: #1c1b19;
+  --accent: var(--signal-solid);
+  --on-accent: var(--on-signal);
+  --accent-glow: color-mix(in srgb, var(--signal-solid) 55%, transparent);
+  --canvas: var(--surface);
+  --ink-head: var(--ink-soft);
+  --ink-body: var(--ink-muted);
+  --ink-faint: var(--ink-muted);
+  --hairline: var(--line);
+  --raised: var(--neu-raised);
+  --raised-sm: var(--neu-raised-sm);
+  --inset: var(--neu-pressed);
+  --font-head: var(--font-display);
+  --fs-body: 0.8125rem;
+  --fs-small: 0.75rem;
+  --fs-label: 0.6875rem;
+  --fs-h1: clamp(2.75rem, 1.2rem + 6vw, 5.5rem);
+  --fs-h2: clamp(2.75rem, 1.6rem + 2.6vw, 4.125rem);
+  --fs-h3: 1.375rem;
+  --fs-word: clamp(4rem, 1rem + 11vw, 8.25rem);
+  --space-section: var(--space-6xl);
+  --container-max: none;
+  --container-pad: clamp(var(--space-xl), 0.8rem + 3vw, var(--space-4xl));
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --hl-electric-300: #3a3a38;
+  --hl-electric: #2b2622;
+  --hl-electric-600: #111111;
+  --hl-electric-700: #1b1b1b;
+  --hl-electric-800: #262626;
+  --hl-electric-900: #000000;
+  --hl-ink-navy: #2b2622;
+  --hl-glow-hi: #262626;
+  --hl-glow-lo: #000000;
+  --hl-cream: #f2f0ec;
+  --hl-cream-400: #ddd9d0;
+  --hl-paper: #fbfaf7;
+  --hl-white: #ffffff;
+  --hl-black: #0a0a0a;
+  --hl-slate: #4b5563;
+  --hl-grey: #9ca3af;
+  --tone: #f4f1ea;
+  --hl-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --hl-rain-scan: 0, 0, 0;
+  --split-a: 3.5rem;
+  --split-b: 7rem;
+  --fs-prose: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+}
+
+:root[data-theme="dark"] {
+  --surface: #2b2622;
+  --surface-alt: #111111;
+  --surface-raised: #1b1b1b;
+  --surface-inverse: #f5f5f0;
+  --ink: #f7f5f0;
+  --ink-soft: #c9c0ad;
+  --ink-muted: #aea69c;
+  --ink-inverse: #2b2622;
+  --line: #262626;
+  --line-control: #6e6e68;
+  --highlight: #262626;
+  --shade: rgba(0, 0, 0, 0.6);
+  --signal-solid: #67fd5a;
+  --on-signal: #2b2622;
+  --signal-wash: rgba(103, 253, 90, 0.12);
+  --focus: #67fd5a;
+  color-scheme: dark;
+  --hl-ink-navy: #6e6e68;
+  --hl-cream: #f7f5f0;
+}
+
+:root[data-page="index"] {
+  --surface-inverse: #2b2622;
+  --signal-solid: #2b2622;
+  --signal-wash: rgba(43, 38, 34, 0.16);
+  --focus: #2b2622;
+  --signal-glow: 0 0 0 1px var(--signal-solid);
+  --off-white: #f2f0ec;
+  --near-black: #2b2622;
+}
+
+:root[data-page="index"][data-theme="dark"] {
+  --surface-inverse: #f5f5f0;
+  --signal-solid: #67fd5a;
+  --signal-wash: rgba(103, 253, 90, 0.12);
+  --focus: #67fd5a;
+  --off-white: #f7f5f0;
+  --tone: #f5f5f0;
+}
+
+:root[data-page="about"] {
+  --near-black: #2b2622;
+  --hl-canvas: #2b2622;
+}
+
+:root[data-page="work"] {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root[data-page="services"] {
+  --signal-glow: 0 0 0 1px var(--signal-solid);
+}
+
+:root[data-page="contact"] {
+  --signal-glow: 0 0 0 1px var(--signal-solid);
+}

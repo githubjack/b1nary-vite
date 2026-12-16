@@ -1,0 +1,63 @@
+.author__persona {
+  font: 400 var(--fs-prose)/1.6 var(--font-display);
+  letter-spacing: 0;
+}
+
+/* Who's who — author (2 cols, sticky) + agent stack (4 cols) */
+.author {
+  grid-column: span 2;
+  align-self: start;
+  position: sticky;
+  inset-block-start: calc(4.25rem + var(--space-2xl));
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.author__title {
+  margin: 0;
+  font: 600 clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem)/1.1 var(--font-display);
+  color: var(--ink);
+}
+
+.author__persona {
+  margin: 0;
+  color: var(--ink-soft);
+  max-inline-size: 48ch;
+}
+
+.author__skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.author__skills h4 {
+  margin: 0 0 var(--space-md);
+}
+
+.author__skills .bn-card__list {
+  padding-block-start: var(--space-lg);
+  gap: var(--space-lg);
+}
+
+@media (width < 56rem) {
+  .author {
+    grid-column: 1 / -1;
+  }
+
+  .author {
+    position: static;
+  }
+}
+
+@media (width < 36rem) {
+  .author__skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+[data-skin="hola"] .author__title {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}

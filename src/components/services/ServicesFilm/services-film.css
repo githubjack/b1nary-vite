@@ -1,0 +1,100 @@
+/* Film — closing CTA: video (4) + pitch (2) */
+.film__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3xl);
+  padding-block-start: var(--space-2xl);
+  border-block-start: 1px solid var(--line);
+}
+
+.film__frame {
+  grid-column: span 4;
+  margin: 0;
+  display: grid;
+  grid-template-areas: "screen" "caption";
+  gap: var(--space-lg);
+}
+
+.film__frame > figcaption {
+  grid-area: caption;
+}
+
+.film__video,
+.film__pending {
+  grid-area: screen;
+}
+
+/* Missing film: the poster dims behind a pressed "coming soon" plate (no motion) */
+.film__pending {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-md);
+  aspect-ratio: 16 / 9;
+  padding: var(--space-xl);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  color: var(--ink-soft);
+  background: color-mix(in oklch, var(--surface) 88%, transparent);
+  box-shadow: var(--neu-pressed), inset 0 0 0 1px var(--line);
+}
+
+.film__pending[hidden] {
+  display: none;
+}
+
+.film__glyph {
+  font: 400 clamp(2.5rem, 2rem + 2vw, 4rem)/1 var(--font-pixel);
+  color: var(--line-control);
+}
+
+.film__video {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--neu-float), 0 0 0 1px var(--line);
+}
+
+.film__cta {
+  grid-column: span 2;
+  display: grid;
+  gap: var(--space-2xl);
+  align-content: end;
+}
+
+.film__lead {
+  margin: 0;
+  font: 600 clamp(1.375rem, 1.1rem + 1vw, 1.875rem)/1.2 var(--font-display);
+  color: var(--ink);
+}
+
+@media (width < 56rem) {
+  .film__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .film__frame,
+  .film__cta {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Film — flat 2px frame, uppercase closing line */
+[data-skin="hola"] .film__grid {
+  border-block-start-width: 2px;
+}
+
+[data-skin="hola"] :is(.film__video, .film__pending) {
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--line);
+  outline: 1px solid var(--line);
+}
+
+[data-skin="hola"] .film__lead {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}

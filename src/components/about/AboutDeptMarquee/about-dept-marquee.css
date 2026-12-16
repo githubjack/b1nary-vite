@@ -1,0 +1,45 @@
+/* Departments band — full bleed, no rules. The heading is
+   screen-reader only; MarqueeAgent shows the words visually. */
+.dept-band {
+  position: relative;
+  inline-size: 100%;
+  margin-block-end: var(--space-6xl);
+}
+
+/* Departments marquee, State_0 only: same as Who's who — warm alabaster
+   ground, the words filled solid in #0e0e0e (not outlined). The edge fades
+   read --surface, so they fade to alabaster too. */
+:root[data-skin="hola"][data-theme="dark"] .dept-band {
+  --surface: var(--tone);
+  /* #f4f1ea */
+  --ink: #2b2622;
+  --line-control: #2b2622;
+  background: var(--surface);
+}
+
+:root[data-skin="hola"][data-theme="dark"] .dept-band .marquee-agent__text {
+  -webkit-text-stroke: 0;
+}
+
+[data-skin="hola"] .dept-band {
+  --px: var(--surface);
+  z-index: 1;
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) .dept-band > .hl-px {
+  display: none;
+}
+
+/* Light: room for the 80px bottom spill above the department names */
+:root[data-skin="hola"]:not([data-theme="dark"]) .dept-band {
+  padding-block-start: calc(5 * 16px);
+}
+
+:root[data-skin="hola"][data-theme="dark"] .dept-band .marquee-agent__text {
+  color: #aea69c;
+}
+
+/* dark: words a warm grey (jakubkreft.com --color-mute) */
+:root[data-skin="hola"][data-theme="dark"] .dept-band .marquee-agent__sep {
+  color: var(--hl-canvas);
+}

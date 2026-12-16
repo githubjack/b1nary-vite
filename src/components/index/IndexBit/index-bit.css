@@ -1,0 +1,275 @@
+@layer components {
+  .led {
+    display: inline-block;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--canvas), 0 0 10px var(--accent-glow), var(--raised-sm);
+  }
+
+  .bit {
+    --bit-size: clamp(6rem, 4rem + 6vw, 10rem);
+    --half: calc(var(--bit-size) / 2);
+    --bevel-r: calc(var(--bit-size) * 0.07);
+    /* face corner radius */
+    --bevel-d: calc(var(--bit-size) * 0.035);
+    /* how far the core sits back */
+    /* fine tactile grain, baked into an inline SVG — no network request */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    position: fixed;
+    inset: 0;
+    z-index: 61;
+    /* above the intro panels so it sits on the seam */
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    perspective: 1400px;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    .bit {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  .bit-pos {
+    display: grid;
+    place-items: center;
+    will-change: transform;
+  }
+
+  .bit-cube {
+    position: relative;
+    inline-size: var(--bit-size);
+    block-size: var(--bit-size);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* Faces: slightly rounded so the edges read as machined bevels; the gaps
+       at each corner reveal the dark core behind (.bit-core). Lighting is
+       computed per face in JS (--light = diffuse, --spec = specular) and
+       applied as overlays, so the cube shades itself as it turns. */
+  .bit-face {
+    --light: 0.8;
+    --spec: 0;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--bevel-r);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: calc(var(--bit-size) * 0.42);
+    line-height: 1;
+    backface-visibility: hidden;
+  }
+
+  .bit-face img {
+    inline-size: 42%;
+  }
+
+  /* diffuse shade + specular sheen — repainted as the cube turns */
+  .bit-face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(130% 100% at 22% 12%, oklch(1 0 0 / calc(var(--spec) * var(--gloss))), transparent 62%),
+      oklch(0 0 0 / calc((1 - var(--light)) * var(--shade-depth)));
+  }
+
+  /* accent edge-light — opacity only, driven by --glow */
+  .bit-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 calc(var(--bit-size) * 0.22) var(--accent-glow);
+    opacity: var(--glow, 0);
+  }
+
+  /* Dark state — glossy lacquer: deep base, crisp top-left rim, strong sheen */
+  .bit-face--dark {
+    --gloss: 0.3;
+    --shade-depth: 0.7;
+    background:
+      var(--grain),
+      linear-gradient(150deg, oklch(0.27 0 0), oklch(0.17 0 0) 45%, oklch(0.12 0 0));
+    color: oklch(0.93 0.004 106 / 0.92);
+    box-shadow:
+      inset 1px 1px 0 oklch(1 0 0 / 0.18),
+      inset -1px -1px 0 oklch(0 0 0 / 0.7);
+    /* engraved: shadow above, faint catch-light below */
+    text-shadow: 0 -1px 0 oklch(0 0 0 / 0.9), 0 1px 0 oklch(1 0 0 / 0.12);
+  }
+
+  .bit-face--dark img {
+    filter: drop-shadow(0 -1px 0 oklch(0 0 0 / 0.9)) drop-shadow(0 1px 0 oklch(1 0 0 / 0.12));
+  }
+
+  /* Light state — satin porcelain: soft sheen, gentle falloff */
+  .bit-face--light {
+    --gloss: 0.6;
+    --shade-depth: 0.26;
+    background:
+      var(--grain),
+      linear-gradient(150deg, oklch(1 0 0), var(--off-white) 50%, oklch(0.88 0.006 106));
+    color: oklch(0.2 0 0 / 0.88);
+    box-shadow:
+      inset 1px 1px 0 oklch(1 0 0),
+      inset -1px -1px 0 oklch(0 0 0 / 0.14);
+    text-shadow: 0 1px 0 oklch(1 0 0 / 0.9), 0 -1px 0 oklch(0 0 0 / 0.18);
+  }
+
+  .bit-face--light img {
+    filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.9)) drop-shadow(0 -1px 0 oklch(0 0 0 / 0.18));
+  }
+
+  .bit-face--front {
+    transform: translateZ(var(--half));
+  }
+
+  .bit-face--back {
+    transform: rotateY(180deg) translateZ(var(--half));
+  }
+
+  .bit-face--right {
+    transform: rotateY(90deg) translateZ(var(--half));
+  }
+
+  .bit-face--left {
+    transform: rotateY(-90deg) translateZ(var(--half));
+  }
+
+  .bit-face--top {
+    transform: rotateX(90deg) translateZ(var(--half));
+  }
+
+  .bit-face--bottom {
+    transform: rotateX(-90deg) translateZ(var(--half));
+  }
+
+  /* Dark inner core, set back by the bevel depth — fills the rounded corners
+       so the cube reads solid, with a thin seam where the faces meet */
+  .bit-core {
+    position: absolute;
+    inset: 0;
+    background: oklch(0.14 0 0);
+  }
+
+  .bit-core--z {
+    transform: translateZ(calc(var(--half) - var(--bevel-d)));
+  }
+
+  .bit-core--nz {
+    transform: rotateY(180deg) translateZ(calc(var(--half) - var(--bevel-d)));
+  }
+
+  .bit-core--x {
+    transform: rotateY(90deg) translateZ(calc(var(--half) - var(--bevel-d)));
+  }
+
+  .bit-core--nx {
+    transform: rotateY(-90deg) translateZ(calc(var(--half) - var(--bevel-d)));
+  }
+
+  .bit-core--y {
+    transform: rotateX(90deg) translateZ(calc(var(--half) - var(--bevel-d)));
+  }
+
+  .bit-core--ny {
+    transform: rotateX(-90deg) translateZ(calc(var(--half) - var(--bevel-d)));
+  }
+
+  .bit-face--top {
+    font-size: calc(var(--bit-size) * 0.16);
+    letter-spacing: 0.1em;
+    gap: 0.4em;
+    grid-auto-flow: column;
+  }
+
+  .bit-face--top .led {
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    box-shadow: 0 0 10px var(--accent-glow);
+  }
+
+  /* Contact shadow on the "floor" — follows position, never rotates */
+  .bit-shadow {
+    grid-area: 1 / 1;
+    inline-size: var(--bit-size);
+    block-size: calc(var(--bit-size) * 0.18);
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, oklch(0 0 0 / 0.32), transparent 70%),
+      radial-gradient(closest-side, oklch(0 0 0 / 0.12), transparent);
+    transform: translateY(calc(var(--bit-size) * 1.05)) scaleX(var(--shadow-spread, 1));
+    filter: blur(8px);
+    opacity: var(--p, 1);
+    /* no floor shadow during the intro — it would smudge the wordmark */
+  }
+
+  .bit-cube {
+    grid-area: 1 / 1;
+  }
+
+  /* Floating tag — rides beside the cube in the hero (positioned by JS) */
+  .bit-tag {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform-origin: 100% 100%;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+}
+
+/* Cube's floating tag = the Tag component */
+.bit-tag {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  line-height: 22px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  background: var(--surface-raised);
+  box-shadow: var(--neu-raised-sm);
+}
+
+:root[data-theme="dark"] .bit-tag {
+  background: var(--surface-raised);
+}
+
+/* The cube: blue lacquer (0), cream porcelain (1) */
+[data-skin="hola"] .bit-face--dark {
+  background:
+    var(--grain),
+    linear-gradient(150deg, var(--hl-electric-300), var(--hl-electric) 45%, var(--hl-electric-800));
+  color: color-mix(in srgb, var(--hl-cream) 92%, transparent);
+}
+
+[data-skin="hola"] .bit-face--light {
+  background:
+    var(--grain),
+    linear-gradient(150deg, var(--hl-white), var(--hl-cream) 50%, var(--hl-cream-400));
+  color: color-mix(in srgb, var(--hl-electric) 88%, transparent);
+}
+
+[data-skin="hola"] .bit-core {
+  background: var(--hl-electric-900);
+}
+
+[data-skin="hola"] .bit-tag {
+  box-shadow: inset 0 0 0 1px var(--line);
+}

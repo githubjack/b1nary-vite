@@ -1,0 +1,289 @@
+@layer components {
+  /* Hero */
+  .hero {
+    position: relative;
+    block-size: 240svh;
+    /* scroll distance for the split */
+  }
+
+  .hero-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: 4.25rem 1.5rem;
+    /* clear the fixed nav */
+  }
+
+  .hero-content {
+    inline-size: 100%;
+    transform: scale(calc(0.94 + var(--p, 1) * 0.06));
+    opacity: calc(0.2 + var(--p, 1) * 0.8);
+  }
+
+  .hero-title {
+    font-size: var(--fs-h1);
+    max-inline-size: 11ch;
+    margin-block-end: 0.35em;
+  }
+
+  .hero-sub {
+    max-inline-size: 38em;
+    margin-block-end: clamp(1.25rem, 3.5svh, 2.25rem);
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-block-start: clamp(1.25rem, 4svh, 3rem);
+    font-size: var(--fs-label);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  .hero-meta span {
+    color: var(--ink);
+    margin-inline-end: 0.5em;
+  }
+
+  /* Split panels: always literal black | white — the two states */
+  .hero-panels {
+    position: fixed;
+    /* covers the nav too: the intro is a full-screen state */
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    pointer-events: none;
+  }
+
+  .hero-panel {
+    position: relative;
+    will-change: transform;
+  }
+
+  .hero-panel--0 {
+    background: var(--near-black);
+    transform: translateY(calc(var(--p, 1) * -101%));
+  }
+
+  .hero-panel--1 {
+    background: var(--off-white);
+    transform: translateY(calc(var(--p, 1) * 101%));
+  }
+
+  .hero-panel-state {
+    position: absolute;
+    inset-block-end: 2rem;
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Top-corner labels: the two disciplines, one per state */
+  .hero-panel-label {
+    position: absolute;
+    inset-block-start: 2.25rem;
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-panel--0 :is(.hero-panel-state, .hero-panel-label) {
+    inset-inline-start: var(--container-pad);
+    color: oklch(1 0 0 / 0.45);
+  }
+
+  .hero-panel--1 :is(.hero-panel-state, .hero-panel-label) {
+    inset-inline-end: var(--container-pad);
+    color: oklch(0 0 0 / 0.45);
+  }
+
+  /* Difference blend = white on the black half, black on the white half */
+  .hero-wordmark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: end center;
+    padding-block-end: 14svh;
+    /* the bit owns the centre; the wordmark sits beneath it */
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(3rem, 1rem + 8vw, 8rem);
+    letter-spacing: -0.05em;
+    color: white;
+    mix-blend-mode: difference;
+    opacity: calc(1 - var(--p, 1) * 2.5);
+    transform: scale(calc(1 + var(--p, 1) * 0.15));
+  }
+
+  .hero-hint {
+    position: absolute;
+    inset-block-end: 2rem;
+    inset-inline: 0;
+    text-align: center;
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    mix-blend-mode: difference;
+    opacity: calc(1 - var(--p, 1) * 4);
+  }
+
+  /* No JS: the split never runs, so drop its scroll distance */
+  :root:not(.js) .hero {
+    block-size: auto;
+  }
+
+  :root:not(.js) .hero-sticky {
+    position: relative;
+    block-size: auto;
+    min-block-size: 100svh;
+  }
+
+  :root:not(.js) .hero-panels {
+    display: none;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    .hero {
+      block-size: auto;
+    }
+
+    .hero-sticky {
+      position: relative;
+      block-size: auto;
+      min-block-size: 100svh;
+    }
+
+    .hero-panels {
+      display: none;
+    }
+
+    .hero-content {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+/* 1. SHARED
+   Type: weights and tracking from tokens.json type styles */
+.hero-title {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.hero-title {
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.hero-sub {
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+
+.hero-meta li {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.hero-panels.is-centered .hero-wordmark {
+  place-items: start center;
+  padding-block: var(--intro-word-y, 0) 0;
+  line-height: 1;
+}
+
+[data-skin="hola"] .hero-title {
+  line-height: 0.95;
+}
+
+/* Hero intro — the split panels in blue (0) and cream (1)
+   The wordmark was a difference blend (white → yellow on blue). Here it is
+   cream with a blue outline: solid on the blue half, outlined on the cream. */
+[data-skin="hola"] .hero-wordmark {
+  color: var(--hl-cream);
+  mix-blend-mode: normal;
+  -webkit-text-stroke: 2px var(--hl-electric);
+  paint-order: stroke fill;
+}
+
+/* "[ scroll to switch state ]": was a difference blend (yellow on blue).
+   The hint spans the full width, so a hard 50% split gradient clipped to
+   the text makes it cream over the blue half and blue over the cream half,
+   changing exactly at the seam. */
+[data-skin="hola"] .hero-hint {
+  mix-blend-mode: normal;
+  color: transparent;
+  background: linear-gradient(90deg, var(--hl-cream) 50%, var(--hl-electric) 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-skin="hola"] .hero-panel--0 :is(.hero-panel-state, .hero-panel-label) {
+  z-index: 1;
+}
+
+[data-skin="hola"] .hero-panel--0 :is(.hero-panel-state, .hero-panel-label) {
+  color: color-mix(in srgb, var(--hl-cream) 60%, transparent);
+}
+
+[data-skin="hola"] .hero-panel--1 :is(.hero-panel-state, .hero-panel-label) {
+  color: color-mix(in srgb, var(--hl-electric) 60%, transparent);
+}
+
+@media print {
+  [data-skin="hola"] .hero-sticky {
+    position: static !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+  }
+}
+
+[data-skin="hola"] .hero[data-fade] .hero-content {
+  transform: none;
+  opacity: 1;
+}
+
+[data-skin="hola"] .hero[data-fade] .hero-content > * {
+  opacity: 0;
+  translate: 0 24px;
+  filter: blur(6px);
+  transition:
+    opacity 300ms cubic-bezier(0.4, 0, 1, 1),
+    translate 300ms cubic-bezier(0.4, 0, 1, 1),
+    filter 300ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+[data-skin="hola"] .hero[data-fade].is-in .hero-content > * {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    translate 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+[data-skin="hola"] .hero[data-fade] .hero-content > :nth-child(2) {
+  --d: 90ms;
+}
+
+[data-skin="hola"] .hero[data-fade] .hero-content > :nth-child(3) {
+  --d: 180ms;
+}
+
+[data-skin="hola"] .hero[data-fade] .hero-content > :nth-child(4) {
+  --d: 270ms;
+}
+
+[data-skin="hola"] .hero[data-fade] .hero-content > :nth-child(5) {
+  --d: 360ms;
+}

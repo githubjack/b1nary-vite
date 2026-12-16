@@ -1,0 +1,286 @@
+/* Form — one column of rows; name + email share the first row */
+.cf-body {
+  min-block-size: 0;
+}
+
+.cf {
+  display: grid;
+  scroll-margin-block-start: calc(4.25rem + var(--space-2xl));
+}
+
+.cf:focus {
+  outline: none;
+}
+
+.cf > * + * {
+  margin-block-start: var(--space-2xl);
+}
+
+.cf__row {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.cf__row--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.cf__row--pair > .bn-field {
+  align-content: start;
+}
+
+.cf .bn-field__hint {
+  margin: 0;
+}
+
+.cf .bn-field__hint:empty {
+  display: none;
+}
+
+.cf__status:empty {
+  display: block;
+}
+
+/* keep the live region rendered */
+.cf__message {
+  resize: vertical;
+  min-block-size: 10rem;
+}
+
+/* Toggle row: label, switch, hint */
+.cf__mode {
+  justify-items: start;
+}
+
+.cf__toggle {
+  min-block-size: 44px;
+}
+
+/* 44px target
+   Reveal — grid rows 0fr → 1fr, opacity, visibility (MOTION.md)
+   Closed: visibility hidden takes it out of tab order and the a11y tree. */
+.cf-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-move) var(--bn-ease),
+    opacity var(--dur-move) var(--bn-ease),
+    visibility 0s linear var(--dur-move);
+}
+
+.cf-reveal.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--dur-move) var(--bn-ease),
+    opacity var(--dur-move) var(--bn-ease),
+    visibility 0s linear 0s;
+}
+
+.cf-reveal__inner {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+/* rows are spaced by margin, not gap, so the closed reveal adds no space;
+   its own top padding animates in with the row */
+#cf-services-wrap {
+  margin-block-start: 0;
+}
+
+#cf-services-wrap .cf-select {
+  padding-block-start: var(--space-2xl);
+}
+
+/* inner padding so pressed shadows aren't clipped by overflow */
+#cf-services-wrap > .cf-reveal__inner {
+  padding: 4px;
+  margin: -4px;
+}
+
+/* Services select — trigger + in-flow checkbox panel */
+.cf-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  text-align: start;
+  cursor: pointer;
+}
+
+.cf-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cf-select__value.is-placeholder {
+  color: var(--ink-muted);
+}
+
+.cf-select__chevron {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: rotate var(--dur-move) var(--bn-ease);
+}
+
+.cf-select__trigger[aria-expanded="true"] .cf-select__chevron {
+  rotate: 180deg;
+}
+
+.cf-select__wrap > .cf-reveal__inner {
+  padding: 4px;
+  margin: -4px;
+}
+
+.cf-select__panel {
+  margin: 0;
+  margin-block-start: var(--space-sm);
+  padding: var(--space-md);
+  border: 0;
+  display: grid;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--neu-raised-sm), inset 0 0 0 1px var(--line);
+}
+
+.cf-option {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  gap: var(--space-lg);
+  min-block-size: 44px;
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-sm);
+  font: 400 13px/22px var(--font-mono);
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity var(--dur-flip) var(--bn-ease);
+}
+
+.cf-option--all {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: var(--space-sm);
+  padding-block-start: var(--space-sm);
+}
+
+.cf-option__note {
+  color: var(--ink-muted);
+}
+
+.cf-option__input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+}
+
+.cf-option__box {
+  position: relative;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  box-shadow: var(--neu-pressed), inset 0 0 0 1px var(--line-control);
+  transition: background var(--dur-flip) var(--bn-ease), box-shadow var(--dur-flip) var(--bn-ease);
+}
+
+/* on = ink fill + signal core + bold label (state never by colour alone) */
+.cf-option__input:checked + .cf-option__box {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.cf-option__input:checked + .cf-option__box::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 1px;
+  background: var(--signal-solid);
+}
+
+.cf-option__input:checked ~ .cf-option__text {
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .cf-option:hover .cf-option__box {
+    box-shadow: var(--neu-pressed), inset 0 0 0 1px var(--ink-muted);
+  }
+}
+
+.cf-option:has(.cf-option__input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+}
+
+/* deactivated by "All" */
+.cf-option.is-off {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Spam trap */
+.cf__trap {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Send row */
+.cf__send {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.cf__send .bn-btn {
+  justify-self: start;
+}
+
+.cf__status.is-ok {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cf__status.is-ok::before {
+  content: "[1] ";
+}
+
+@media (width < 36rem) {
+  .cf__row--pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf__send {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-reveal,
+  .cf-reveal.is-open,
+  .cf-select__chevron,
+  .cf-option,
+  .cf-option__box {
+    transition: none;
+  }
+}
+
+/* Checked box: ink fill + signal core. On blue both are cream, so the core
+   takes the ground blue there. */
+:root[data-skin="hola"][data-theme="dark"] .cf-option__input:checked + .cf-option__box::after {
+  background: var(--surface);
+}

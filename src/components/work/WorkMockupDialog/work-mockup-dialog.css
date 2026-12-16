@@ -1,0 +1,201 @@
+html:has(.mockup[open]) {
+  overflow: hidden;
+}
+
+/* Mockup window — one <dialog>, browser chrome + navigable iframe */
+.mockup {
+  inline-size: min(100% - 2 * var(--space-xl), 90rem);
+  block-size: min(100dvh - 2 * var(--space-xl), 60rem);
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface-raised);
+  flex-direction: column;
+}
+
+.mockup[open] {
+  display: flex;
+}
+
+.mockup {
+  /* enter 240ms ease-out from scale(0.95); exit 120ms — asymmetric, interruptible */
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--dur-flip) ease,
+    transform var(--dur-flip) ease,
+    overlay var(--dur-flip) allow-discrete,
+    display var(--dur-flip) allow-discrete;
+}
+
+.mockup[open] {
+  transition-duration: var(--dur-move);
+  transition-timing-function: var(--ease-out);
+}
+
+@starting-style {
+  .mockup[open] {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.mockup:not([open]) {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.mockup::backdrop {
+  background: color-mix(in oklch, var(--ink) 40%, transparent);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition:
+    opacity var(--dur-flip) ease,
+    overlay var(--dur-flip) allow-discrete,
+    display var(--dur-flip) allow-discrete;
+}
+
+.mockup[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--dur-move);
+}
+
+@starting-style {
+  .mockup[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.mockup__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-block-end: 1px solid var(--line);
+}
+
+.mockup__bar {
+  background: var(--surface);
+}
+
+.mockup__dots {
+  display: flex;
+  gap: 0.4em;
+  margin-inline-end: var(--space-md);
+}
+
+.mockup__dots span {
+  inline-size: 0.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--line-control);
+}
+
+.mockup__nav {
+  display: flex;
+  gap: 0.25em;
+}
+
+.mockup__btn {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-flip) ease, color var(--dur-flip) ease, transform var(--dur-flip) var(--ease-out);
+}
+
+.mockup__btn svg {
+  inline-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mockup__btn:hover {
+  color: var(--ink);
+  background: var(--surface-raised);
+}
+
+.mockup__btn:active {
+  transform: scale(0.97);
+}
+
+.mockup__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.mockup__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+}
+
+.mockup__url {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.75em 1.25em;
+  border-radius: 999px;
+  font: 400 0.75rem/1.5 var(--font-mono);
+  color: var(--ink-soft);
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mockup__frame {
+  flex: 1;
+  inline-size: 100%;
+  border: 0;
+  background: var(--surface);
+}
+
+@media (width < 36rem) {
+  .mockup {
+    inline-size: 100%;
+    block-size: 100dvh;
+  }
+
+  .mockup__dots,
+  .mockup__nav [data-act="forward"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mockup__btn,
+  .mockup,
+  .mockup::backdrop {
+    transition: none;
+  }
+
+  .mockup__btn:active {
+    transform: none;
+  }
+
+  .mockup,
+  .mockup:not([open]) {
+    transform: none;
+  }
+}
+
+/* State_0: the enlarge chip takes the dark tokens, like the cards (was cream on blue)
+   Mockup window: flat, 2px, the page ground */
+[data-skin="hola"] .mockup {
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--line);
+}

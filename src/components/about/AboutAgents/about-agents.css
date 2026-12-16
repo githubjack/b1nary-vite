@@ -1,0 +1,223 @@
+.agent__desc {
+  font: 400 var(--fs-prose)/1.6 var(--font-display);
+  letter-spacing: 0;
+}
+
+.agents {
+  grid-column: span 4;
+  display: grid;
+  gap: var(--space-xl);
+  /* extra air from the author: 32px grid gap + 48px = 80px; cards narrow to suit */
+  padding-inline-start: var(--space-4xl);
+}
+
+.agents__label {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* full ink, not the muted bn-label default
+   Stack: each card sticks a step lower than the last, so they pile up as the
+   page scrolls (reference: projects-scrolling.png). Scroll-linked, not animated. */
+.agents__stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.agent {
+  position: sticky;
+  inset-block-start: calc(4.25rem + var(--space-2xl) + var(--i) * var(--space-lg));
+}
+
+.agent__card {
+  gap: var(--space-lg);
+}
+
+/* Service glyph (same 12×12 pixel icons as services.svc__icon), one per agent */
+.agent__icon {
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+  color: var(--ink);
+}
+
+/* Persona avatar (12×12 pixel face) beside the service glyph, same size and ink */
+.agent__glyphs {
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+/* service glyph steps back beside the avatar: 20% smaller (2rem → 1.6rem), muted ink */
+.agent__glyphs .agent__icon {
+  inline-size: 1.6rem;
+  color: var(--ink-muted);
+}
+
+.agent__avatar {
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+  color: var(--ink);
+}
+
+.agent__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin: 0;
+  font: 600 1.375rem/1.2 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.agent__skill {
+  font: 400 0.75rem/1 var(--font-mono);
+  color: var(--ink-muted);
+}
+
+.agent__desc {
+  margin: 0;
+  color: var(--ink-soft);
+  max-inline-size: 64ch;
+}
+
+.agent__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-2xl);
+  margin: 0;
+  padding-block-start: var(--space-lg);
+  border-block-start: 1px solid var(--line);
+}
+
+.agent__meta div {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.agent__meta dd {
+  margin: 0;
+}
+
+@media (width < 56rem) {
+  .agents {
+    grid-column: 1 / -1;
+  }
+
+  .agents {
+    padding-inline-start: 0;
+  }
+}
+
+.agent__card.bn-card {
+  position: relative;
+}
+
+/* The seated inner core — a concentric plate drawn with a pseudo-element so
+   no wrapper div is needed. Sits --space-md inside the tray with a radius
+   mathematically smaller than the tray's, giving true nested curvature. */
+.agent__card.bn-card::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-md);
+  z-index: 0;
+  border-radius: calc(var(--radius-xl) - var(--space-md));
+  /* concentric */
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+  opacity: .55;
+  transition: opacity var(--dur-move) var(--bn-ease);
+}
+
+/* keep real content above the inner-core outline */
+.agent__card.bn-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.agent__card.bn-card:hover::after {
+  opacity: 1;
+}
+
+/* Hover lift stays graceful: tray floats, keeps its seated highlight */
+.agent__card.bn-card:hover {
+  box-shadow:
+    var(--neu-float),
+    inset 0 1px 0 var(--highlight),
+    inset 0 0 0 1px var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent__card.bn-card::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .agent__card.bn-card::after {
+    opacity: 0;
+  }
+}
+
+[data-skin="hola"] .agent__card.bn-card::after {
+  border-radius: 0;
+  inset: var(--space-lg);
+}
+
+/* ---- Agent glyph swap: avatar and role icon share one cell.
+   Rest: role icon shown. Hover / keyboard focus / pressed (click or tap): avatar shown.
+   Motion: outgoing opacity 1 → 0 and scale 1 → 0.8; incoming opacity 0 → 1 and
+   scale 0.8 → 1; 250ms, cubic-bezier(0.4, 0, 0.2, 1); both in the same grid
+   cell, the shown glyph on top (z 1, hidden z 0). Reduced motion: instant swap. ---- */
+[data-skin="hola"] .agent__glyphs {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+[data-skin="hola"] .agent__glyphs > svg {
+  grid-area: 1 / 1;
+  z-index: 1;
+}
+
+[data-skin="hola"] .agent__glyphs .agent__avatar {
+  opacity: 0;
+  scale: 0.8;
+  z-index: 0;
+}
+
+[data-skin="hola"] .agent__glyphs:is(:hover, :focus-visible, [aria-pressed="true"]) .agent__icon {
+  opacity: 0;
+  scale: 0.8;
+  z-index: 0;
+}
+
+[data-skin="hola"] .agent__glyphs:is(:hover, :focus-visible, [aria-pressed="true"]) .agent__avatar {
+  opacity: 1;
+  scale: 1;
+  z-index: 1;
+}
+
+[data-skin="hola"] .agent__glyphs:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin="hola"] .agent__glyphs > svg {
+    transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1), scale 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}

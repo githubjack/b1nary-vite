@@ -1,0 +1,354 @@
+@layer components {
+  /* Footer */
+  .footer {
+    padding-block: 3rem 2rem;
+    border-block-start: 1px solid var(--hairline);
+    overflow: clip;
+  }
+
+  .footer-row {
+    display: grid;
+    gap: 2rem;
+  }
+}
+
+@layer components {
+  @media (width >=48rem) {
+    .footer-row {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+    }
+  }
+}
+
+@layer components {
+  .footer-tag {
+    max-inline-size: 30em;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-size: var(--fs-small);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-links a {
+    padding-block: 0.6875rem;
+    /* 44px tall target */
+    color: var(--ink);
+  }
+
+  .footer-word {
+    font-family: var(--font-head);
+    font-size: var(--fs-word);
+    text-align: center;
+    margin-block: 2.5rem 1.5rem;
+  }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+}
+
+.footer-tag {
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+
+/* Footer */
+.footer-word {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  color: var(--ink);
+}
+
+.footer-links a {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.footer-base {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* Footer — back to top, hidden until the page has scrolled */
+:where([data-tint]) .footer {
+  margin-block-start: 0;
+}
+
+:where([data-tint]) .footer-base {
+  align-items: center;
+}
+
+.to-top {
+  gap: var(--space-sm);
+  transition: opacity var(--dur-move) var(--bn-ease), translate var(--dur-move) var(--bn-ease);
+}
+
+.to-top.is-hidden {
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top {
+    transition: none;
+  }
+}
+
+/* 2 · BUTTON-IN-BUTTON  (nested trailing disc)
+   The brand already ends CTAs with a .bn-btn__bit glyph (→ / ↑). Seat that
+   glyph in its own circular well flush with the pill's right inner padding,
+   so the arrow reads as a machined control rather than a naked character.
+   Applied to solid + default pills; ghost/toggle/back-to-top opt out below. */
+:where([data-tint]) .bn-btn:not(.bn-btn--ghost):not(.to-top) {
+  padding-inline-end: var(--space-md);
+  /* tighten so the disc sits flush */
+}
+
+.bn-btn:not(.bn-btn--ghost):not(.to-top) .bn-btn__bit {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  margin-inline-start: var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  /* well seated into the pill face */
+  background: var(--shade);
+  box-shadow: inset 0 1px 0 var(--highlight);
+  transition:
+    transform var(--dur-move) var(--bn-ease),
+    background var(--dur-move) var(--bn-ease);
+}
+
+/* 3 · PRESS PHYSICS  (kinetic hover + tactile press)
+   The pill already lifts on hover; add internal kinetic tension (the disc
+   translates diagonally + scales) and a real press (whole pill scales down
+   a hair). transform/opacity only — GPU-safe. */
+.bn-btn:not(.bn-btn--ghost):not(.to-top):hover .bn-btn__bit {
+  transform: translate(2px, -1px) scale(1.06);
+  background: var(--shade);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-btn:not(.bn-btn--ghost):not(.to-top) .bn-btn__bit {
+    transition: none;
+  }
+
+  .bn-btn:not(.bn-btn--ghost):not(.to-top):hover .bn-btn__bit {
+    transform: none;
+  }
+}
+
+[data-skin="hola"]:where([data-page="index"], [data-page="about"], [data-page="work"], [data-page="contact"]) .footer-word {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+/* Footer — State_1: inverted, electric-blue ground with cream text.
+   State_0: inverted, warm alabaster ground with electric-blue text. */
+:root:where([data-page="index"])[data-skin="hola"] .footer {
+  --ink: var(--hl-electric);
+  --ink-soft: var(--hl-electric);
+  --ink-muted: color-mix(in srgb, var(--hl-electric) 86%, var(--surface));
+  --line: color-mix(in srgb, var(--hl-electric) 20%, transparent);
+  --line-control: color-mix(in srgb, var(--hl-electric) 45%, transparent);
+  --signal-solid: var(--hl-electric);
+  --signal-wash: color-mix(in srgb, var(--hl-electric) 14%, transparent);
+  --focus: var(--hl-electric);
+  --ink-head: var(--ink-soft);
+  --ink-body: var(--ink-muted);
+  --ink-faint: var(--ink-muted);
+  --hairline: var(--line);
+  --accent-text: var(--ink);
+  color: var(--ink);
+}
+
+:root:where([data-page="index"])[data-skin="hola"][data-theme="dark"] .footer {
+  --surface: var(--tone);
+  --surface-alt: color-mix(in srgb, var(--tone) 94%, var(--hl-electric));
+  --surface-raised: var(--tone);
+  --ink-muted: color-mix(in srgb, var(--hl-electric) 86%, var(--tone));
+  /* 5.07:1 */
+  --on-signal: var(--tone);
+  --canvas: var(--surface);
+  background: var(--surface);
+}
+
+/* State_1: inverted — electric-blue ground, cream text */
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) .footer {
+  --surface: var(--hl-electric);
+  --surface-alt: var(--hl-electric-600);
+  --surface-raised: var(--hl-electric-700);
+  --canvas: var(--surface);
+  --ink: var(--hl-cream);
+  --ink-soft: var(--hl-cream);
+  --ink-muted: color-mix(in srgb, var(--hl-cream) 86%, var(--hl-electric));
+  /* 4.95:1 (was 80% = 4.43:1) */
+  --line: color-mix(in srgb, var(--hl-cream) 24%, transparent);
+  --line-control: color-mix(in srgb, var(--hl-cream) 55%, transparent);
+  --signal-solid: var(--hl-cream);
+  --signal-wash: color-mix(in srgb, var(--hl-cream) 20%, transparent);
+  --on-signal: var(--hl-electric);
+  --focus: var(--hl-cream);
+  background: var(--surface);
+  border-block-start-color: transparent;
+}
+
+/* Long words and URLs (client names, translated copy, pasted links) break
+   onto the next line instead of pushing a card or pillar wider than the
+   screen. Grid/flex children may shrink below their longest word. */
+[data-skin="hola"]:where([data-page="index"]) .footer :is(p, a) {
+  overflow-wrap: anywhere;
+}
+
+[data-skin="hola"]:where([data-tint]) .footer-links a {
+  transition: color 150ms ease;
+}
+
+[data-skin="hola"]:where([data-page="about"]) .footer {
+  position: relative;
+  z-index: 1;
+}
+
+:root:where([data-page="about"])[data-skin="hola"][data-theme="dark"] .footer {
+  --surface: var(--tone);
+  /* #f4f1ea */
+  --surface-alt: color-mix(in srgb, var(--tone) 94%, #2b2622);
+  --surface-raised: var(--tone);
+  --ink: #2b2622;
+  /* 6.3 : 1 on alabaster */
+  --ink-soft: #2b2622;
+  --ink-muted: color-mix(in srgb, #2b2622 80%, var(--tone));
+  --line: rgba(43, 38, 34, 0.2);
+  --line-control: rgba(43, 38, 34, 0.45);
+  --signal-solid: #2b2622;
+  --signal-wash: rgba(43, 38, 34, 0.14);
+  --on-signal: var(--tone);
+  --focus: #2b2622;
+  --neu-raised-sm: inset 0 0 0 1px var(--line);
+  --neu-pressed: inset 0 0 0 1px var(--line);
+  --canvas: var(--surface);
+  --ink-head: var(--ink-soft);
+  --ink-body: var(--ink-muted);
+  --ink-faint: var(--ink-muted);
+  --hairline: var(--line);
+  --accent-text: var(--ink);
+  --raised-sm: var(--neu-raised-sm);
+  --inset: var(--neu-pressed);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:root:where([data-page="about"])[data-skin="hola"]:not([data-theme="dark"]) .footer {
+  --ink-head: var(--ink-soft);
+  --ink-body: var(--ink-muted);
+  --ink-faint: var(--ink-muted);
+  --hairline: var(--line);
+  --accent-text: var(--ink);
+  --raised-sm: var(--neu-raised-sm);
+  --inset: var(--neu-pressed);
+}
+
+/* department marquee knocked back (words, separators and edge fades together)
+   ---- Footer, light mode: reversed (like the home page footer) — the canvas
+   ground #2b2622 with cream text. Dark mode is already reversed (alabaster
+   ground, #2b2622 text) and is unchanged. ---- */
+:root:where([data-tint])[data-skin="hola"]:not([data-theme="dark"]) .footer {
+  --surface: #2b2622;
+  --surface-alt: color-mix(in srgb, #2b2622 92%, #f2f0ec);
+  --surface-raised: color-mix(in srgb, #2b2622 85%, #f2f0ec);
+  --canvas: var(--surface);
+  --ink: #f2f0ec;
+  --ink-soft: #f2f0ec;
+  --ink-muted: color-mix(in srgb, #f2f0ec 74%, #2b2622);
+  --line: rgba(242, 240, 236, 0.24);
+  --line-control: rgba(242, 240, 236, 0.45);
+  --signal-solid: #f2f0ec;
+  --signal-wash: rgba(242, 240, 236, 0.16);
+  --on-signal: #2b2622;
+  --focus: #f2f0ec;
+  --neu-raised-sm: inset 0 0 0 1px var(--line);
+  --neu-pressed: inset 0 0 0 1px var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Footer — State_1: cream ground, all text electric blue.
+   State_0: inverted, warm alabaster ground with electric-blue text. */
+:root:where([data-page="work"], [data-page="services"], [data-page="contact"])[data-skin="hola"] .footer {
+  --ink: #2b2622;
+  --ink-soft: #2b2622;
+  --ink-muted: color-mix(in srgb, #2b2622 80%, var(--surface));
+  --line: rgba(14, 14, 14, 0.2);
+  --line-control: rgba(14, 14, 14, 0.45);
+  --signal-solid: #0e0e0e;
+  --signal-wash: rgba(14, 14, 14, 0.14);
+  --focus: #0e0e0e;
+  --ink-head: var(--ink-soft);
+  --ink-body: var(--ink-muted);
+  --ink-faint: var(--ink-muted);
+  --hairline: var(--line);
+  --accent-text: var(--ink);
+  --raised-sm: var(--neu-raised-sm);
+  --inset: var(--neu-pressed);
+  color: var(--ink);
+}
+
+:root:where([data-page="work"], [data-page="services"], [data-page="contact"])[data-skin="hola"][data-theme="dark"] .footer {
+  --surface: var(--tone);
+  /* #f4f1ea */
+  --surface-alt: color-mix(in srgb, var(--tone) 94%, #2b2622);
+  --surface-raised: var(--tone);
+  --ink-muted: color-mix(in srgb, #2b2622 80%, var(--tone));
+  --on-signal: var(--tone);
+  --neu-raised-sm: inset 0 0 0 1px var(--line);
+  --neu-pressed: inset 0 0 0 1px var(--line);
+  --canvas: var(--surface);
+  background: var(--surface);
+}
+
+[data-skin="hola"]:where([data-page="services"]) .footer-word {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-skin="hola"] .bn-btn.bn-btn--signal:not(.bn-btn--ghost):not(.to-top) .bn-btn__bit {
+  inline-size: 28px;
+  block-size: 28px;
+  margin-inline-start: var(--space-md);
+  color: var(--signal-solid);
+  background: var(--on-signal);
+  box-shadow: var(--bit-raised-sm);
+  transform: none;
+}
+
+:root[data-skin="hola"] .bn-btn.bn-btn--signal:not(.bn-btn--ghost):not(.to-top):hover .bn-btn__bit {
+  background: var(--on-signal);
+  box-shadow: var(--bit-raised);
+  transform: none;
+}
+
+:root[data-skin="hola"] .bn-btn.bn-btn--signal:not(.bn-btn--ghost):not(.to-top):active .bn-btn__bit {
+  box-shadow: var(--bit-pressed);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-skin="hola"] .bn-btn.bn-btn--signal:not(.bn-btn--ghost):not(.to-top) .bn-btn__bit {
+    transition: box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}

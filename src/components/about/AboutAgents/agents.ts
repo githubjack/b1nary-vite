@@ -1,0 +1,48 @@
+/* Site agents: one per service, UX design → growth. avatar and icon are
+   12 × 12 pixel paths. */
+export const AGENTS = [
+  {
+    index: '01',
+    id: 'compass',
+    name: 'Compass',
+    skill: 'ux-design',
+    role: 'UX & Brand Strategist',
+    department: 'Strategy',
+    desc: 'Starts every project with the people using it. Runs the research, maps the flows and builds the brand system (type, colour, logo and voice) so every later decision has something to point back to.',
+    avatar: 'M2 0h8v1H2zM1 1h10v1H1zM1 2h6v1H1zM1 4h10v1H1zM1 5h1v1H1zM5 5h2v1H5zM10 5h1v1H10zM1 6h1v1H1zM5 6h2v1H5zM10 6h1v1H10zM1 7h10v1H1zM1 8h2v1H1zM4 8h4v1H4zM9 8h2v1H9zM1 9h3v1H1zM8 9h3v1H8zM2 10h8v1H2zM3 11h6v1H3z',
+    icon: 'M5 1h2v2H5zM3 3h2v2H3zM7 3h2v2H7zM1 5h2v2H1zM9 5h2v2H9zM3 7h2v2H3zM7 7h2v2H7zM5 9h2v2H5zM5 5h2v2H5z',
+  },
+  {
+    index: '10',
+    id: 'proto',
+    name: 'Proto',
+    skill: 'proof-of-concept',
+    role: 'Design Engineer',
+    department: 'Creative',
+    desc: 'Turns the idea into something you can click before anything is signed off. Codes the prototype in the browser with real content and real motion, so the brief is tested, not imagined.',
+    avatar: 'M0 0h1v1H0zM3 0h1v1H3zM5 0h1v1H5zM8 0h1v1H8zM10 0h1v1H10zM0 1h2v1H0zM3 1h4v1H3zM8 1h3v1H8zM1 2h10v1H1zM1 4h10v1H1zM1 5h2v1H1zM5 5h6v1H5zM1 6h2v1H1zM5 6h2v1H5zM9 6h2v1H9zM1 7h10v1H1zM1 8h10v1H1zM1 9h4v1H1zM9 9h2v1H9zM2 10h5v1H2zM8 10h2v1H8zM3 11h6v1H3z',
+    icon: 'M2 1h2v8H2zM4 3h2v2H4zM6 5h2v2H6zM8 7h2v2H8zM4 7h2v4H4zM6 9h1v2H6z',
+  },
+  {
+    index: '11',
+    id: 'forge',
+    name: 'Forge',
+    skill: 'development',
+    role: 'Front-end Engineer',
+    department: 'Engineering',
+    desc: 'Builds the real thing: hand-written, standards-first front ends that are fast, accessible and light on dependencies, then deploys them to hosting the client owns outright.',
+    avatar: 'M3 0h6v1H3zM2 1h1v1H2zM9 1h1v1H9zM1 2h1v1H1zM4 2h4v1H4zM10 2h1v1H10zM1 3h1v1H1zM3 3h6v1H3zM10 3h1v1H10zM1 4h1v1H1zM10 4h1v1H10zM0 5h2v1H0zM3 5h6v1H3zM10 5h2v1H10zM0 6h2v1H0zM3 6h1v1H3zM5 6h2v1H5zM8 6h1v1H8zM10 6h2v1H10zM0 7h2v1H0zM3 7h1v1H3zM5 7h2v1H5zM8 7h1v1H8zM10 7h2v1H10zM0 8h2v1H0zM3 8h6v1H3zM10 8h2v1H10zM3 9h1v1H3zM8 9h1v1H8zM3 10h6v1H3zM4 11h4v1H4z',
+    icon: 'M3 2h2v2H3zM1 4h2v4H1zM3 8h2v2H3zM7 2h2v2H7zM9 4h2v4H9zM7 8h2v2H7z',
+  },
+  {
+    index: '100',
+    id: 'gardener',
+    name: 'Gardener',
+    skill: 'growth',
+    role: 'Growth Engineer',
+    department: 'Growth',
+    desc: 'Keeps the site earning after launch. Watches performance, ships updates and new pages, and runs small, measured experiments so the work keeps paying its way.',
+    avatar: 'M5 0h1v1H5zM7 0h1v1H7zM6 1h1v1H6zM3 2h6v1H3zM3 3h6v1H3zM0 4h12v1H0zM2 6h8v1H2zM2 7h1v1H2zM4 7h4v1H4zM9 7h1v1H9zM2 8h8v1H2zM2 9h1v1H2zM4 9h4v1H4zM9 9h1v1H9zM2 10h2v1H2zM8 10h2v1H8zM3 11h6v1H3z',
+    icon: 'M1 8h2v3H1zM4 6h2v5H4zM7 4h2v7H7zM10 1h1v10h-1zM9 1h1v1H9z',
+  },
+]

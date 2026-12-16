@@ -1,0 +1,79 @@
+:root[data-skin="hola"][data-theme="dark"] :is(#whos-who, #whos-who .bn-card) {
+  --surface: var(--tone);
+  /* #f4f1ea */
+  --surface-alt: color-mix(in srgb, var(--tone) 94%, #2b2622);
+  --surface-raised: color-mix(in srgb, var(--tone) 55%, #ffffff);
+  --ink: #2b2622;
+  /* 6.3 : 1 on alabaster */
+  --ink-soft: #2b2622;
+  --ink-muted: color-mix(in srgb, #2b2622 80%, var(--tone));
+  --line: rgba(43, 38, 34, 0.2);
+  --line-control: rgba(43, 38, 34, 0.45);
+  --signal-solid: #2b2622;
+  --signal-wash: rgba(43, 38, 34, 0.14);
+  --focus: #2b2622;
+  --neu-pressed: inset 0 0 0 1px rgba(43, 38, 34, 0.2);
+  --neu-float: inset 0 0 0 1px #2b2622;
+}
+
+:root[data-skin="hola"][data-theme="dark"] #whos-who {
+  background: var(--surface);
+  color: var(--ink);
+  padding-block-start: var(--space-6xl);
+}
+
+:root[data-skin="hola"][data-theme="dark"] #whos-who .bn-card::before {
+  background: linear-gradient(to bottom right, var(--signal-wash), transparent 70%);
+}
+
+/* Who's who, State_1 only: the electric blue ground with cream ink (the
+   earlier blue dark mode), cards cream with near-black ink. */
+:root[data-skin="hola"]:not([data-theme="dark"]) #whos-who {
+  --surface: #2b2622;
+  --surface-alt: color-mix(in srgb, #2b2622 92%, #f2f0ec);
+  --surface-raised: color-mix(in srgb, #2b2622 85%, #f2f0ec);
+  --ink: #f2f0ec;
+  --ink-soft: color-mix(in srgb, #f2f0ec 88%, #2b2622);
+  --ink-muted: color-mix(in srgb, #f2f0ec 74%, #2b2622);
+  --line: rgba(255, 255, 255, 0.24);
+  --line-control: rgba(255, 255, 255, 0.55);
+  --signal-solid: #f2f0ec;
+  --signal-wash: rgba(242, 240, 236, 0.2);
+  --focus: #f2f0ec;
+  background: var(--surface);
+  color: var(--ink);
+  padding-block-start: var(--space-6xl);
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) #whos-who .bn-card {
+  --surface-raised: #f2f0ec;
+  --ink: #2b2622;
+  /* jakubkreft.com canvas: text on light surfaces */
+  --ink-soft: #2b2622;
+  --ink-muted: color-mix(in srgb, #2b2622 80%, var(--surface));
+  --line: rgba(10, 10, 10, 0.14);
+  --signal-solid: #0e0e0e;
+  --neu-pressed: inset 0 0 0 1px rgba(10, 10, 10, 0.14);
+  --neu-float: inset 0 0 0 1px #0a0a0a;
+}
+
+[data-skin="hola"] #whos-who {
+  --px: var(--surface);
+  position: relative;
+  z-index: 2;
+}
+
+/* z 2: over the marquee's edge fades
+   Dark: the departments band below is alabaster too, so Who's who and it
+   read as one light block. The bottom spill moves to the end of that block
+   (the departments band's bottom edge), where the page turns black again. */
+:root[data-skin="hola"][data-theme="dark"] #whos-who > .hl-px--bottom {
+  display: none;
+}
+
+/* Light mode: section titles take the canvas token as their ink (solid letters
+   and the outlined o's). Who's who is left out: its band is the canvas colour
+   itself in light mode, so its title keeps the cream ink. */
+:root:where([data-page="about"])[data-skin="hola"]:not([data-theme="dark"]) .sec-head__title:not(#whos-who-title) {
+  --ink: var(--hl-canvas);
+}

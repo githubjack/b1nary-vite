@@ -1,0 +1,73 @@
+/* Type — sentence-case display (set as written, no text-transform) */
+[data-skin="hola"]:where([data-page="index"]) :is(.hero-title, .bn-section-head__title, .contact-title) {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+[data-skin="hola"]:where([data-page="index"]) :is(.bn-section-head__title, .contact-title) {
+  line-height: 1;
+}
+
+[data-skin="hola"] :is(.pillar-title, .bn-card__title) {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) :is(.pillar-title, .bn-card__title) {
+  color: var(--hl-electric);
+}
+
+[data-skin="hola"] :is(#pillars, #services, #testimonials) .bn-section-head__body {
+  max-inline-size: none;
+  text-align: end;
+}
+
+[data-skin="hola"]:where([data-page="index"]) :is(.bn-card, .bn-quote, .bit-tag) {
+  border-radius: var(--radius-sm);
+}
+
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) :is(.bn-card, .bn-quote) {
+  --neu-raised: -6px -6px 14px var(--hl-white), 6px 6px 16px color-mix(in srgb, var(--hl-black) 10%, transparent);
+  --neu-pressed: inset 3px 3px 7px color-mix(in srgb, var(--hl-black) 12%, transparent), inset -3px -3px 7px var(--hl-white);
+  --neu-float: 0 1px 0 var(--hl-white) inset, 0 28px 48px -20px color-mix(in srgb, var(--hl-black) 26%, transparent);
+}
+
+:root:where([data-page="index"])[data-skin="hola"][data-theme="dark"] :is(.bn-card, .bn-quote) {
+  --neu-raised: -6px -6px 14px color-mix(in srgb, var(--hl-glow-hi) 45%, transparent), 6px 6px 16px color-mix(in srgb, var(--hl-glow-lo) 60%, transparent);
+  --neu-pressed: inset 3px 3px 7px color-mix(in srgb, var(--hl-glow-lo) 55%, transparent), inset -3px -3px 7px color-mix(in srgb, var(--hl-glow-hi) 35%, transparent);
+  --neu-float: 0 1px 0 color-mix(in srgb, var(--hl-white) 12%, transparent) inset, 0 28px 48px -20px color-mix(in srgb, var(--hl-glow-lo) 75%, transparent);
+}
+
+[data-skin="hola"]:where([data-page="index"]) :is(.bn-card, .bn-quote) {
+  box-shadow: var(--neu-raised);
+}
+
+[data-skin="hola"]:where([data-page="index"]) :is(.pillar, .pillar > *, .bn-card, .bn-quote, .service-grid > *, .quote-grid > *) {
+  min-inline-size: 0;
+}
+
+@media print {
+  [data-skin="hola"]:where([data-page="index"]) :is(.hero-panels, .hl-rain, .hl-trade-rain, .cursor, .bit, .nav, .marquee-toggle, .hl-glass-bed, .hl-px, .hero-hint) {
+    display: none !important;
+  }
+
+  [data-skin="hola"]:where([data-page="index"]) :is([data-reveal], .hl-w__in, .hl-ruler__band) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-skin="hola"]:where([data-page="index"]) :is(.hero, .clients, .pillars, .services, .manifesto, .testimonials, .contact) {
+    padding-block: 24pt !important;
+    min-block-size: 0 !important;
+  }
+
+  [data-skin="hola"]:where([data-page="index"]) :is(.bn-card, .bn-quote, .pillar, .bn-stat, .hl-glass) {
+    break-inside: avoid;
+    border: 0.5pt solid var(--hl-grey) !important;
+  }
+}
+
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) :is(.contact-title, .pillar-title, .bn-card__title, .bn-quote__mark) {
+  color: #2b2622;
+}

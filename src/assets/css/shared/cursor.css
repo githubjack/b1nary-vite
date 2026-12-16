@@ -1,0 +1,73 @@
+@layer components {
+  /* Inversion cursor */
+  .cursor {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 100;
+    display: none;
+    pointer-events: none;
+    mix-blend-mode: difference;
+  }
+
+  .has-cursor {
+    cursor: none;
+  }
+
+  .has-cursor :is(a,button) {
+    cursor: none;
+  }
+
+  .has-cursor .cursor {
+    display: block;
+  }
+
+  .cursor-dot {
+    display: block;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    margin: -1.125rem 0 0 -1.125rem;
+    border-radius: 50%;
+    background: white;
+    transition: transform var(--dur-move) var(--ease-out), opacity var(--dur-flip) var(--ease-out);
+  }
+
+  .cursor.is-active .cursor-dot {
+    transform: scale(1.8);
+  }
+
+  .cursor.is-hidden .cursor-dot {
+    opacity: 0;
+  }
+}
+
+/* Cursor: was a white dot with a difference blend (yellow over blue).
+   A "smart invert" instead: the dot filters what's behind it, inverting
+   light and dark but rotating the hue back, so it reads pale blue over the
+   blue ground and deep navy over cream, wherever it is on the page. */
+[data-skin="hola"]:where([data-page="index"]) .cursor {
+  mix-blend-mode: normal;
+}
+
+[data-skin="hola"]:where([data-page="index"]) .cursor-dot {
+  background: transparent;
+  -webkit-backdrop-filter: invert(1) hue-rotate(180deg);
+  backdrop-filter: invert(1) hue-rotate(180deg);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  [data-skin="hola"]:where([data-page="index"]) .has-cursor,
+  [data-skin="hola"]:where([data-page="index"]) .has-cursor * {
+    cursor: auto;
+  }
+
+  [data-skin="hola"]:where([data-page="index"]) .has-cursor :is(a, button, [role="button"], label, summary) {
+    cursor: pointer;
+  }
+
+  [data-skin="hola"]:where([data-page="index"]) .cursor {
+    display: none;
+  }
+}
+
+@keyframes bn-cursor { 50% { opacity: 0; } }

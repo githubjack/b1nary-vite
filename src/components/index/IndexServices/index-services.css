@@ -1,0 +1,46 @@
+@layer components {
+  /* Services */
+  .services {
+    padding-block: 0 var(--space-section);
+  }
+
+  .service-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+}
+
+@layer components {
+  @media (width >=56rem) {
+    .service-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+/* Services: bn-card in the mockup's grid */
+.service-grid > [data-reveal] {
+  display: grid;
+}
+
+.service-grid .bn-card {
+  block-size: 100%;
+}
+
+@media (width >= 56rem) {
+  .service-grid .bn-card__title {
+    min-block-size: 2.4em;
+  }
+}
+
+/* the band's top spill reaches 80px (5 × 16px) up into services and its
+   bottom spill 80px down into testimonials: add that much again on both */
+[data-skin="hola"] .services {
+  padding-block-end: calc(var(--space-section) + 5 * 16px);
+}
+
+@media screen and (width >= 56rem) {
+  [data-skin="hola"] #services .service-grid {
+    column-gap: var(--space-4xl);
+  }
+}

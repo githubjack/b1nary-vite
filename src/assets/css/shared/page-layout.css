@@ -1,0 +1,149 @@
+/* clear the fixed nav */
+:where([data-tint]) main {
+  padding-block-start: calc(4.25rem + var(--space-5xl));
+}
+
+/* Content area — 6-column grid: intro (2) + body (4); stacks on narrow */
+.page-section {
+  padding-block-end: var(--space-6xl);
+}
+
+/* Canvas texture — opt-in depth on a plain section (.has-tex).
+   Signal-green corner glow + a faint ink dot-grid, densest over the same
+   corner and masked to fade into the paper. Decoration only: no new hues,
+   every value derived from an existing token; sits behind content. */
+.has-tex {
+  position: relative;
+  isolation: isolate;
+  /* dots = ink at low alpha (ink already flips per theme); glow = signal wash */
+  --tex-glow: var(--signal-wash);
+}
+
+.has-tex > * {
+  position: relative;
+  z-index: 1;
+}
+
+.has-tex::before,
+.has-tex::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.has-tex::before {
+  background: radial-gradient(55% 55% at 88% 110%, var(--tex-glow) 0%, transparent 68%);
+}
+
+.has-tex::after {
+  background-image: radial-gradient(var(--tex-dot) 1.4px, transparent 1.6px);
+  background-size: 13px 13px;
+  -webkit-mask-image: radial-gradient(90% 90% at 85% 100%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(90% 90% at 85% 100%, #000 10%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-tex::before,
+  .has-tex::after {
+    transition: opacity var(--dur-scene) ease;
+  }
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3xl);
+  padding-block-start: var(--space-2xl);
+  border-block-start: 1px solid var(--line);
+}
+
+.page-intro {
+  grid-column: span 2;
+  align-self: start;
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.page-intro p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-inline-size: 36ch;
+}
+
+.page-intro .bn-label {
+  color: var(--ink-muted);
+}
+
+.page-body {
+  grid-column: span 4;
+  display: grid;
+  gap: var(--space-2xl);
+  min-block-size: clamp(16rem, 12rem + 10vw, 24rem);
+}
+
+.page-body > p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-inline-size: 66ch;
+}
+
+@media (width < 56rem) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .page-intro,
+  .page-body {
+    grid-column: 1 / -1;
+  }
+}
+
+.page-intro p,
+.page-body > p:not([class]) {
+  font: 400 var(--fs-prose)/1.6 var(--font-display);
+  letter-spacing: 0;
+}
+
+@media (width >= 56rem) {
+  .page-section {
+    padding-block-end: calc(var(--space-6xl) + var(--space-3xl));
+  }
+
+  :where([data-tint]) main {
+    padding-block-start: calc(4.25rem + var(--space-6xl));
+  }
+}
+
+/* Long words and URLs (client names, translated copy, pasted links) break
+   onto the next line instead of pushing a card or pillar wider than the
+   screen. Grid/flex children may shrink below their longest word. */
+[data-skin="hola"]:where([data-page="index"]) main :is(h1, h2, h3, p, li, blockquote, figcaption, .bn-label) {
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  [data-skin="hola"]:where([data-page="index"]) main a[href^="mailto"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+}
+
+[data-skin="hola"]:where([data-page="about"]) .page-body > p {
+  max-inline-size: 52ch;
+}
+
+[data-skin="hola"]:where([data-page="about"]) main {
+  position: relative;
+  z-index: 1;
+}
+
+[data-skin="hola"] .has-tex {
+  --tex-dot: transparent;
+}
+
+[data-skin="hola"]:where([data-page="contact"]) .page-intro > p {
+  max-inline-size: 52ch;
+}

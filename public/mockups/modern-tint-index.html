@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="modern-tint" data-tint>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary — Build without compromise · Modern tint</title>
+<meta name="description" content="Binary — bespoke web design and digital identity for brands that demand excellence. Stunning aesthetics and flawless engineering, without the trade-off.">
+<!-- Variant modern-tint: 01-system with charcoal ink (#1C1B19) and a warm paper tone, switchable from the tone panel (bottom-left). -->
+
+<link rel="icon" href="modern-tint/binary-mark-ink.svg" type="image/svg+xml">
+<!-- Design system: tokens (+ @font-face) and components -->
+<link rel="stylesheet" href="modern-tint/tokens.css">
+<link rel="stylesheet" href="modern-tint/bundle.css">
+<!-- Page layout (from the mockup) + component seating -->
+<link rel="stylesheet" href="modern-tint/landing.css">
+<link rel="stylesheet" href="modern-tint/variants.css">
+<!-- Warm paper + charcoal (overrides colour tokens only) -->
+<link rel="stylesheet" href="modern-tint/tint.css">
+
+<!-- Set the state before paint so the page never flashes the wrong one -->
+<script>
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem('binary-theme-modern-tint'); } catch {}
+    const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = saved ?? 'light'; // paper first: the tone is what's under test
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<!-- Tone panel: sets --tone before paint, then adds the switcher -->
+<script src="modern-tint/tint.js"></script>
+</head>
+<body>
+
+  <div class="hero-panels" aria-hidden="true">
+    <div class="hero-panel hero-panel--0"><span class="hero-panel-label">design</span><span class="hero-panel-state">state_0</span></div>
+    <div class="hero-panel hero-panel--1"><span class="hero-panel-label">engineering</span><span class="hero-panel-state">state_1</span></div>
+    <p class="hero-wordmark">BINARY</p>
+    <p class="hero-hint">[ scroll to switch state ]</p>
+  </div>
+
+<a class="u-skip-link" href="#main">Skip to content</a>
+
+<!-- NAV — glassy, fixed. Logo pair + BitToggle (state switch) + links -->
+<header class="nav">
+  <div class="nav-row u-container">
+    <a class="nav-brand" href="#top" aria-label="Binary — home">
+      <img class="bn-logo bn-logo--on-light" src="modern-tint/binary-mark-ink.svg" alt="">
+      <img class="bn-logo bn-logo--on-dark" src="modern-tint/binary-mark-white.svg" alt="">
+      <span class="nav-word">Binary</span>
+    </a>
+
+    <div class="nav-actions">
+      <button class="bn-toggle theme-toggle" type="button" role="switch" aria-checked="true" aria-label="State: 0 ink or 1 paper">
+        <span class="bn-toggle__side">0</span><span class="bn-toggle__track"><span class="bn-toggle__knob"></span></span><span class="bn-toggle__side">1</span>
+      </button>
+    </div>
+
+    <button class="nav-menu" id="navMenu" type="button" aria-expanded="false" aria-controls="primaryNav">menu</button>
+
+    <nav class="nav-links" id="primaryNav" aria-label="Primary">
+      <div class="nav-drop" data-drop>
+        <button class="nav-drop-toggle" id="navDropToggle" type="button" aria-expanded="false" aria-controls="navDropPanel" aria-label="On this page">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
+        </button>
+        <ul class="nav-drop-panel" id="navDropPanel" role="list">
+          <li><a href="#pillars" data-decrypt="hover">pillars</a></li>
+          <li><a href="/services" data-decrypt="hover">services</a></li>
+          <li><a href="#manifesto" data-decrypt="hover">manifesto</a></li>
+          <li><a href="#testimonials" data-decrypt="hover">clients</a></li>
+        </ul>
+      </div>
+      <a href="#about" data-decrypt="hover">about</a>
+      <a href="#work" data-decrypt="hover">work</a>
+      <a href="/services" data-decrypt="hover">services</a>
+      <a href="/contact" data-decrypt="hover">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO — split panels part on scroll -->
+  <section class="hero" id="top">
+    <div class="hero-sticky">
+      <div class="hero-content u-container">
+        <span class="bn-tag is-cube-tagged">Digital brand identity &amp; web design</span>
+        <h1 class="hero-title">Build without <span class="u-underline">compromise</span>.<span class="hero-bit" aria-hidden="true"></span></h1>
+        <p class="hero-sub">
+          Bespoke web design and digital identity for brands that demand excellence.
+          Stunning aesthetics and flawless engineering — you don’t have to choose.
+        </p>
+        <div class="hero-cta">
+          <a class="bn-btn bn-btn--signal" href="/contact#contact-form">Start a project</a>
+          <a class="bn-btn" href="#pillars">How it works</a>
+        </div>
+        <ul class="hero-meta" aria-label="Binary in three states">
+          <li><span>01</span> design</li>
+          <li><span>10</span> code</li>
+          <li><span>11</span> both, always</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS — Marquee component, names as set type -->
+  <section class="clients" id="clients" aria-labelledby="clients-title">
+    <div class="u-container clients-head">
+      <span class="bn-label" id="clients-title">Trusted by brands &amp; agencies</span>
+      <button class="bn-btn marquee-toggle" type="button" aria-pressed="false" aria-label="Pause the client names">pause</button>
+    </div>
+    <ul class="u-sr-only"><li>Activision</li><li>Kiss FM</li><li>HarperCollins</li><li>New Musical Express</li><li>Euromoney</li><li>National Express</li><li>McDonald's</li><li>HSBC</li><li>First Direct</li><li>Sky Player</li><li>Sandoz</li><li>Nissan</li><li>Wrigley's</li><li>Expedia</li><li>PlayStation</li><li>Cheltenham &amp; Gloucester</li><li>AIB</li><li>Ogilvy &amp; Mather</li><li>Philips</li><li>Bestinvest</li><li>Razorfish</li><li>VCCP</li><li>TBWA</li><li>TUI</li><li>National Archives</li></ul>
+    <div class="bn-marquee">
+      <div class="bn-marquee__track" aria-hidden="true"><span class="bn-marquee__item">Activision</span><span class="bn-marquee__sep">01</span><span class="bn-marquee__item">Kiss FM</span><span class="bn-marquee__sep">10</span><span class="bn-marquee__item">HarperCollins</span><span class="bn-marquee__sep">11</span><span class="bn-marquee__item">New Musical Express</span><span class="bn-marquee__sep">100</span><span class="bn-marquee__item">Euromoney</span><span class="bn-marquee__sep">101</span><span class="bn-marquee__item">National Express</span><span class="bn-marquee__sep">110</span><span class="bn-marquee__item">McDonald's</span><span class="bn-marquee__sep">111</span><span class="bn-marquee__item">HSBC</span><span class="bn-marquee__sep">1000</span><span class="bn-marquee__item">First Direct</span><span class="bn-marquee__sep">1001</span><span class="bn-marquee__item">Sky Player</span><span class="bn-marquee__sep">1010</span><span class="bn-marquee__item">Sandoz</span><span class="bn-marquee__sep">1011</span><span class="bn-marquee__item">Nissan</span><span class="bn-marquee__sep">1100</span><span class="bn-marquee__item">Wrigley's</span><span class="bn-marquee__sep">1101</span><span class="bn-marquee__item">Expedia</span><span class="bn-marquee__sep">1110</span><span class="bn-marquee__item">PlayStation</span><span class="bn-marquee__sep">1111</span><span class="bn-marquee__item">Cheltenham &amp; Gloucester</span><span class="bn-marquee__sep">10000</span><span class="bn-marquee__item">AIB</span><span class="bn-marquee__sep">10001</span><span class="bn-marquee__item">Ogilvy &amp; Mather</span><span class="bn-marquee__sep">10010</span><span class="bn-marquee__item">Philips</span><span class="bn-marquee__sep">10011</span><span class="bn-marquee__item">Bestinvest</span><span class="bn-marquee__sep">10100</span><span class="bn-marquee__item">Razorfish</span><span class="bn-marquee__sep">10101</span><span class="bn-marquee__item">VCCP</span><span class="bn-marquee__sep">10110</span><span class="bn-marquee__item">TBWA</span><span class="bn-marquee__sep">10111</span><span class="bn-marquee__item">TUI</span><span class="bn-marquee__sep">11000</span><span class="bn-marquee__item">National Archives</span><span class="bn-marquee__sep">11001</span><span class="bn-marquee__item">Activision</span><span class="bn-marquee__sep">01</span><span class="bn-marquee__item">Kiss FM</span><span class="bn-marquee__sep">10</span><span class="bn-marquee__item">HarperCollins</span><span class="bn-marquee__sep">11</span><span class="bn-marquee__item">New Musical Express</span><span class="bn-marquee__sep">100</span><span class="bn-marquee__item">Euromoney</span><span class="bn-marquee__sep">101</span><span class="bn-marquee__item">National Express</span><span class="bn-marquee__sep">110</span><span class="bn-marquee__item">McDonald's</span><span class="bn-marquee__sep">111</span><span class="bn-marquee__item">HSBC</span><span class="bn-marquee__sep">1000</span><span class="bn-marquee__item">First Direct</span><span class="bn-marquee__sep">1001</span><span class="bn-marquee__item">Sky Player</span><span class="bn-marquee__sep">1010</span><span class="bn-marquee__item">Sandoz</span><span class="bn-marquee__sep">1011</span><span class="bn-marquee__item">Nissan</span><span class="bn-marquee__sep">1100</span><span class="bn-marquee__item">Wrigley's</span><span class="bn-marquee__sep">1101</span><span class="bn-marquee__item">Expedia</span><span class="bn-marquee__sep">1110</span><span class="bn-marquee__item">PlayStation</span><span class="bn-marquee__sep">1111</span><span class="bn-marquee__item">Cheltenham &amp; Gloucester</span><span class="bn-marquee__sep">10000</span><span class="bn-marquee__item">AIB</span><span class="bn-marquee__sep">10001</span><span class="bn-marquee__item">Ogilvy &amp; Mather</span><span class="bn-marquee__sep">10010</span><span class="bn-marquee__item">Philips</span><span class="bn-marquee__sep">10011</span><span class="bn-marquee__item">Bestinvest</span><span class="bn-marquee__sep">10100</span><span class="bn-marquee__item">Razorfish</span><span class="bn-marquee__sep">10101</span><span class="bn-marquee__item">VCCP</span><span class="bn-marquee__sep">10110</span><span class="bn-marquee__item">TBWA</span><span class="bn-marquee__sep">10111</span><span class="bn-marquee__item">TUI</span><span class="bn-marquee__sep">11000</span><span class="bn-marquee__item">National Archives</span><span class="bn-marquee__sep">11001</span></div>
+    </div>
+  </section>
+
+  <!-- PILLARS — the three "vs" that aren't -->
+  <section class="pillars" id="pillars" data-split>
+    <header class="bn-section-head u-container">
+      <div class="split-a">
+        <span class="bn-label" data-decrypt>01 — no trade-offs</span>
+        <h2 class="bn-section-head__title">Most projects force a choice. We don’t take one.</h2>
+      </div>
+      <p class="bn-section-head__body split-b">“Without compromise” isn’t a tagline — it’s three decisions most agencies make for you, quietly, halfway through the build. Here’s what we refuse to trade.</p>
+    </header>
+    <ol class="pillar-list u-container">
+      <li class="pillar" data-reveal>
+        <div class="pillar-pair" aria-hidden="true">
+          <span>Design</span><span class="bn-dot"></span><span class="pillar-and">+</span><span class="bn-dot"></span><span>Function</span>
+        </div>
+        <div class="pillar-body">
+          <h3 class="pillar-title">Design <span class="u-sr-only">and</span><span aria-hidden="true">vs.</span> functionality</h3>
+          <p>A site doesn’t have to be boring to be fast. You get bespoke visual storytelling with lightning-fast load speeds.</p>
+        </div>
+      </li>
+      <li class="pillar" data-reveal>
+        <div class="pillar-pair" aria-hidden="true">
+          <span>Custom</span><span class="bn-dot"></span><span class="pillar-and">+</span><span class="bn-dot"></span><span>Scalable</span>
+        </div>
+        <div class="pillar-body">
+          <h3 class="pillar-title">Templates <span class="u-sr-only">or</span><span aria-hidden="true">vs.</span> custom code</h3>
+          <p>No restrictive themes or rigid templates. Your site is built to match your brand’s identity exactly — nothing borrowed, nothing bolted on.</p>
+        </div>
+      </li>
+      <li class="pillar" data-reveal>
+        <div class="pillar-pair" aria-hidden="true">
+          <span>Desktop</span><span class="bn-dot"></span><span class="pillar-and">+</span><span class="bn-dot"></span><span>Mobile</span>
+        </div>
+        <div class="pillar-body">
+          <h3 class="pillar-title">Desktop <span class="u-sr-only">and</span><span aria-hidden="true">vs.</span> mobile</h3>
+          <p>Designed mobile-first, perfected at every viewport. Flawless on the phone in a client’s pocket and the monitor on their desk.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- SERVICES — Card component ×3 -->
+  <section class="services" id="services" data-split>
+    <header class="bn-section-head u-container">
+      <div class="split-a">
+        <span class="bn-label" data-decrypt>10 — services</span>
+        <h2 class="bn-section-head__title">One workflow. Three layers of craft.</h2>
+      </div>
+      <p class="bn-section-head__body split-b">Every engagement runs through the same uncompromising pipeline — identity, engineering, and the foundations that keep a site performing long after launch.</p>
+    </header>
+    <div class="service-grid u-container">
+      <div data-reveal>
+        <article class="bn-card bn-spot bn-tilt">
+          <div class="bn-card__head">
+            <span class="bn-card__index">01</span>
+            <span class="bn-label"><span class="bn-dot"></span>Design</span>
+          </div>
+          <h3 class="bn-card__title">The Creative Suite</h3>
+          <ul class="bn-card__list"><li>Full visual brand development</li><li>Bespoke typography &amp; layout</li><li>Custom icon kits</li><li>Scroll-triggered motion</li></ul>
+        </article>
+      </div>
+      <div data-reveal>
+        <article class="bn-card bn-spot bn-tilt">
+          <div class="bn-card__head">
+            <span class="bn-card__index">10</span>
+            <span class="bn-label"><span class="bn-dot"></span>Build</span>
+          </div>
+          <h3 class="bn-card__title">The Performance Engine</h3>
+          <ul class="bn-card__list"><li>Hand-built, modern front-end</li><li>Headless CMS integrations</li><li>Top-tier PageSpeed scores</li><li>No template overhead</li></ul>
+        </article>
+      </div>
+      <div data-reveal>
+        <article class="bn-card bn-spot bn-tilt">
+          <div class="bn-card__head">
+            <span class="bn-card__index">11</span>
+            <span class="bn-label"><span class="bn-dot"></span>Grow</span>
+          </div>
+          <h3 class="bn-card__title">The Growth Foundation</h3>
+          <ul class="bn-card__list"><li>Clean semantic HTML for SEO</li><li>Strict security compliance</li><li>Accessible by default</li><li>Clean handoff &amp; training</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO — surface-inverse flips the section; StatTile ×3 -->
+  <section class="manifesto" id="manifesto">
+    <div class="u-container manifesto-inner">
+      <span class="bn-label" data-decrypt>11 — manifesto</span>
+      <blockquote class="manifesto-quote" data-reveal>
+        <p>Too many studios make you choose between a beautiful design and a fast website.
+          We build <em>without compromise</em> — award-worthy aesthetics with flawless, modern engineering.</p>
+      </blockquote>
+      <div class="metrics" data-reveal>
+        <div class="bn-stat bn-stat--live"><span class="bn-stat__value">100</span><span class="bn-label">Performance target</span></div>
+        <div class="bn-stat"><span class="bn-stat__value">0</span><span class="bn-label">Templates used</span></div>
+        <div class="bn-stat"><span class="bn-stat__value">1</span><span class="bn-label">Hands, design to deploy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS — Testimonial component ×3 (placeholders stay visible) -->
+  <section class="testimonials" id="testimonials" data-split>
+    <header class="bn-section-head u-container">
+      <div class="split-a">
+        <span class="bn-label" data-decrypt>100 — what clients say</span>
+        <h2 class="bn-section-head__title">Proof, not promises.</h2>
+      </div>
+      <p class="bn-section-head__body split-b">From global brands to the agencies behind them — the people who’ve shipped with Binary, on what building without compromise actually looks like.</p>
+    </header>
+    <div class="quote-grid u-container">
+      <!-- PLACEHOLDER — replace with a real, approved testimonial -->
+      <div data-reveal>
+        <figure class="bn-quote bn-spot">
+          <span class="bn-label">01</span>
+          <span class="bn-quote__mark" aria-hidden="true">“</span>
+          <blockquote class="bn-quote__text">[Placeholder] What changed after working together — the result, in the client’s own words.</blockquote>
+          <figcaption class="bn-quote__by">
+            <span class="bn-quote__avatar" aria-hidden="true">01</span>
+            <span>
+              <span class="bn-label bn-label--on" style="display:block;line-height:1.4">[Client name]</span>
+              <span class="bn-label" style="line-height:1.4">[Role], [Company]</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <!-- PLACEHOLDER — replace with a real, approved testimonial -->
+      <div data-reveal>
+        <figure class="bn-quote bn-spot">
+          <span class="bn-label">10</span>
+          <span class="bn-quote__mark" aria-hidden="true">“</span>
+          <blockquote class="bn-quote__text">[Placeholder] What the process felt like — speed, communication, how design and build stayed in sync.</blockquote>
+          <figcaption class="bn-quote__by">
+            <span class="bn-quote__avatar" aria-hidden="true">10</span>
+            <span>
+              <span class="bn-label bn-label--on" style="display:block;line-height:1.4">[Client name]</span>
+              <span class="bn-label" style="line-height:1.4">[Role], [Company]</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <!-- PLACEHOLDER — replace with a real, approved testimonial -->
+      <div data-reveal>
+        <figure class="bn-quote bn-spot">
+          <span class="bn-label">11</span>
+          <span class="bn-quote__mark" aria-hidden="true">“</span>
+          <blockquote class="bn-quote__text">[Placeholder] Why they’d recommend Binary — the one thing they couldn’t get elsewhere.</blockquote>
+          <figcaption class="bn-quote__by">
+            <span class="bn-quote__avatar" aria-hidden="true">11</span>
+            <span>
+              <span class="bn-label bn-label--on" style="display:block;line-height:1.4">[Client name]</span>
+              <span class="bn-label" style="line-height:1.4">[Role], [Company]</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT — CTA panel -->
+  <section class="contact" id="contact">
+    <div class="u-container">
+      <div class="contact-panel" data-reveal>
+          <span class="bn-tag is-cube-tagged">101 — start a project</span>
+          <h2 class="contact-title">Your brand doesn’t compromise on quality. Your website shouldn’t either.</h2>
+          <p class="contact-copy">High-performance digital experiences that look stunning and turn visitors into customers. A 30-minute call is enough to know if we’re a fit.</p>
+          <div class="hero-cta">
+            <a class="bn-btn bn-btn--signal" href="mailto:hello@b1nary.xyz?subject=New%20project">Start a project</a>
+            <a class="bn-btn bn-btn--ghost" href="mailto:hello@b1nary.xyz">hello@b1nary.xyz</a>
+          </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="u-container footer-row">
+    <p class="footer-tag">Build without compromise. Bespoke web design and digital identity for brands that demand excellence.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#pillars" data-decrypt="hover">pillars</a>
+      <a href="/services" data-decrypt="hover">services</a>
+      <a href="#manifesto" data-decrypt="hover">manifesto</a>
+      <a href="#testimonials" data-decrypt="hover">clients</a>
+      <a href="/contact" data-decrypt="hover">contact</a>
+    </nav>
+  </div>
+  <p class="footer-word" aria-hidden="true">BINARY</p>
+  <div class="u-container footer-base">
+    <span>© 2026 Binary</span>
+    <span class="bn-label"><span class="bn-dot"></span>State: 1 — available for new work</span>
+  </div>
+</footer>
+
+<div class="cursor is-hidden" aria-hidden="true"><span class="cursor-dot"></span></div>
+
+<script src="modern-tint/bundle.js" defer></script>
+<script src="modern-tint/landing.js" defer></script>
+</body>
+</html>

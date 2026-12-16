@@ -1,0 +1,94 @@
+@layer components {
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* Contact */
+  .contact {
+    padding-block: var(--space-section);
+  }
+
+  /* open, unboxed: block padding only, so it lines up with the sections above */
+  .contact-panel {
+    padding-block: clamp(2rem, 1rem + 5vw, 5rem);
+  }
+
+  .contact-title {
+    max-inline-size: 16ch;
+    margin-block-end: 0.6em;
+  }
+
+  .contact-copy {
+    max-inline-size: 36em;
+    margin-block-end: 2.25rem;
+  }
+}
+
+/* 1. SHARED
+   Type: weights and tracking from tokens.json type styles */
+.contact-title {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.contact-title {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.contact-copy {
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+
+/* Hero */
+.hero-cta {
+  gap: var(--space-xl);
+}
+
+/* Contact */
+.contact-panel {
+  border-radius: var(--radius-2xl);
+}
+
+.film__cta .hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Closing CTA: sits under the social row with the same rhythm as other pages */
+#next-step {
+  padding-block-start: 0;
+}
+
+/* State_1: the closing call to action in electric blue */
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) .contact-title {
+  color: var(--hl-electric);
+}
+
+/* Closing CTA — Hola display title with an outlined O */
+[data-skin="hola"]:where([data-page="contact"]) .contact-title {
+  max-inline-size: none;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.2rem + 5vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  /* A/B: title case, set in the source */
+  color: var(--ink);
+}
+
+:root:where([data-page="contact"])[data-skin="hola"]:not([data-theme="dark"]) .contact-title {
+  color: #2b2622;
+}
+
+:root:where([data-page="contact"])[data-skin="hola"]:not([data-theme="dark"]) .contact-title .hl-outline {
+  -webkit-text-stroke-color: #2b2622;
+}
+
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) .contact-title .hl-outline {
+  -webkit-text-stroke-color: #2b2622;
+}

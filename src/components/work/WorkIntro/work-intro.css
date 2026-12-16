@@ -1,0 +1,25 @@
+/* Headings and lead lines: even line lengths */
+:where([data-tint]) :where(h1, h2, h3, .svc-lede__lead, .proj-lede, .film__lead, .journal__title) {
+  text-wrap: balance;
+}
+
+/* Intro */
+.proj-lede {
+  margin: 0;
+}
+
+.page-body:has(.proj-lede) {
+  gap: var(--space-xl);
+}
+
+[data-skin="hola"] .proj-lede {
+  max-inline-size: 22ch;
+  color: color-mix(in srgb, var(--ink) 48%, var(--surface));
+  font: 700 clamp(1.75rem, 1rem + 2.6vw, 3.5rem)/1.05 var(--font-display);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+[data-skin="hola"]:where([data-page="work"]) .page-body > p:not(.proj-lede) {
+  max-inline-size: 52ch;
+}
