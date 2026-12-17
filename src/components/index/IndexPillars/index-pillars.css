@@ -1,0 +1,607 @@
+@layer components {
+  /* Pillars */
+  .pillars {
+    padding-block: var(--space-section);
+  }
+
+  .pillar-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .pillar {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    /* unboxed: block padding only, so rows share the section heads' left edge */
+    padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+}
+
+@layer components {
+  @media (width >=56rem) {
+    .pillar {
+      grid-template-columns: 22rem 1fr;
+      gap: 3rem;
+    }
+  }
+}
+
+@layer components {
+  .pillar p {
+    max-inline-size: 40em;
+  }
+
+  .pillar-pair {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 999px;
+    font-size: var(--fs-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .pillar-title {
+    margin-block-end: 0.6em;
+  }
+
+  .pillar-title span[aria-hidden] {
+    font-weight: 500;
+    margin-inline: 0.15em;
+  }
+}
+
+.pillar-title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+.pillar-body p {
+  font-size: var(--fs-body);
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+
+/* Pillars: the pressed 0 + 1 pair */
+.pillar-pair {
+  box-shadow: var(--neu-pressed), inset 0 0 0 1px var(--line-control);
+  color: var(--ink);
+}
+
+.pillar-title span[aria-hidden] {
+  color: var(--ink-muted);
+}
+
+[data-skin="hola"] .hl-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* "No trade-offs" — the same code rain in a blue panel on the right of the
+   section head, filling the space above the intro paragraph.
+   Stacking: canvas z 0 inside .hl-trade-rain, its state tag z 1; the
+   panel sits in normal flow (no z-index) above the section background. */
+[data-skin="hola"] #pillars .bn-section-head {
+  align-items: stretch;
+}
+
+@media (width >= 52rem) {
+  [data-skin="hola"] #pillars .bn-section-head__title {
+    position: relative;
+    inset-inline-start: calc(var(--space-2xl) - var(--container-pad));
+  }
+}
+
+[data-skin="hola"] .hl-trade-side {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-xl, 24px);
+}
+
+[data-skin="hola"] .hl-trade-rain {
+  position: relative;
+  min-block-size: 160px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--hl-electric);
+}
+
+[data-skin="hola"] .hl-trade-rain__state {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 14px;
+  z-index: 1;
+  font: 400 11px/1 var(--font-pixel, monospace);
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--hl-cream) 60%, transparent);
+}
+
+/* dark: the page ground is the same electric blue, so outline the panel */
+:root[data-skin="hola"][data-theme="dark"] .hl-trade-rain {
+  outline: 1px solid color-mix(in srgb, var(--hl-cream) 22%, transparent);
+  outline-offset: -1px;
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) .hl-trade-rain {
+  background: transparent;
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) .hl-trade-rain .hl-rain {
+  color: var(--ink-muted);
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) .hl-trade-rain__state {
+  color: var(--ink-muted);
+}
+
+/* Pillar rulers — each "pair" is a small ruler that measures both words at
+   once: labels over the ends with a 1+1 read-out, a tick scale (minor /
+   mid / major) numbered in binary, a blue measuring band and two pointers
+   that run from the centre to both ends on reveal (no trade-off).
+   Density per pillar: fine / medium / coarse. Raised ruler body, 2px.
+   Motion: ../MOTION.md → Hola (pillar rulers). */
+[data-skin="hola"] .hl-ruler {
+  --tick: color-mix(in srgb, var(--ink) 55%, transparent);
+  --minor: 2%;
+  /* minor tick spacing (fine) */
+  --mid: 10%;
+  /* mid ticks */
+  --major: 20%;
+  /* majors = numbered (0 … 101) */
+  --accent: var(--signal-solid);
+  /* blue on cream, cream on blue */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+
+  align-items: stretch;
+  gap: 6px;
+  padding: 14px 18px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  font: 500 12px/16px var(--font-display);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) .hl-ruler {
+  box-shadow: -6px -6px 14px var(--hl-white), 6px 6px 16px color-mix(in srgb, var(--hl-black) 10%, transparent);
+}
+
+:root[data-skin="hola"][data-theme="dark"] .hl-ruler {
+  box-shadow: -6px -6px 14px color-mix(in srgb, var(--hl-glow-hi) 45%, transparent), 6px 6px 16px color-mix(in srgb, var(--hl-glow-lo) 60%, transparent);
+}
+
+[data-skin="hola"] .hl-ruler--medium {
+  --minor: 2.5%;
+}
+
+[data-skin="hola"] .hl-ruler--coarse {
+  --minor: 5%;
+}
+
+.hl-ruler__labels {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  /* read-out stays dead centre */
+  align-items: baseline;
+}
+
+.hl-ruler__labels > :last-child {
+  justify-self: end;
+}
+
+.hl-ruler__readout {
+  font: 400 11px/16px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+/* the scale: a top edge, then ticks hanging from it (three heights) */
+.hl-ruler__scale {
+  position: relative;
+  block-size: 22px;
+  background:
+    linear-gradient(var(--tick), var(--tick)) 0 0 / 100% 1px no-repeat,                                     /* edge */
+    linear-gradient(var(--tick), var(--tick)) 100% 0 / 1px 100% no-repeat,                                  /* closing major */
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px var(--major)) 0 0 / 100% 100% no-repeat,  /* majors */
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px var(--mid)) 0 0 / 100% 60% no-repeat,     /* mids */
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px var(--minor)) 0 0 / 100% 32% no-repeat;
+  /* minors */
+}
+
+/* measuring band along the edge, and the two pointers */
+.hl-ruler__band {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -1px;
+  z-index: 1;
+  block-size: 3px;
+  background: var(--accent);
+  transform: scaleX(1);
+}
+
+.hl-ruler__mark {
+  position: absolute;
+  inset-block-start: -9px;
+  z-index: 2;
+  inline-size: 0;
+  block-size: 0;
+  border-inline: 5px solid transparent;
+  border-block-start: 7px solid var(--accent);
+  /* ▼ pointer */
+  translate: -50% 0;
+}
+
+.hl-ruler__mark--a {
+  inset-inline-start: 0%;
+}
+
+.hl-ruler__mark--b {
+  inset-inline-start: 100%;
+}
+
+/* binary numbers under the majors; the two ends in the accent */
+.hl-ruler__nums {
+  position: relative;
+  block-size: 12px;
+  font: 400 10px/12px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.hl-ruler__nums span {
+  position: absolute;
+  white-space: nowrap;
+  /* "101" stayed stacked at the far end */
+  inset-inline-start: calc(var(--i) * var(--major));
+  translate: -50% 0;
+}
+
+.hl-ruler__nums span:first-child {
+  translate: 0 0;
+  color: var(--accent);
+}
+
+.hl-ruler__nums span:last-child {
+  translate: -100% 0;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .pillar:not(.is-in) .hl-ruler__band {
+    transform: scaleX(0);
+  }
+
+  .js .pillar:not(.is-in) .hl-ruler__mark {
+    inset-inline-start: 50%;
+  }
+
+  .js .pillar .hl-ruler__band {
+    transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms;
+  }
+
+  .js .pillar .hl-ruler__mark {
+    transition: inset-inline-start 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms;
+  }
+}
+
+[data-skin="hola"] #pillars {
+  --row-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --row-ms: 320ms;
+  --card-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+  /* power3.out */
+}
+
+[data-skin="hola"] #pillars .pillar-list {
+  position: relative;
+  gap: 0;
+}
+
+[data-skin="hola"] #pillars .pillar {
+  display: block;
+  padding: 0;
+  border-block-start: 2px solid var(--ink);
+}
+
+[data-skin="hola"] #pillars .pillar:last-child {
+  border-block-end: 2px solid var(--ink);
+}
+
+/* the row: pp__link */
+[data-skin="hola"] #pillars .pillar-row {
+  position: relative;
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-xl);
+  padding-inline-start: 0;
+  color: var(--ink);
+  background: linear-gradient(90deg, var(--signal-wash), transparent) no-repeat 0 0 / 0% 100%;
+  outline-offset: 4px;
+  transition:
+    padding-inline-start var(--row-ms) var(--row-ease),
+    background-size 500ms var(--hl-ease);
+}
+
+[data-skin="hola"] #pillars .pillar-row::before {
+  /* the live bit */
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-block-start: -3px;
+  border-radius: var(--radius-sm);
+  background: var(--signal-solid);
+  opacity: 0;
+  transition: opacity var(--row-ms) ease;
+}
+
+[data-skin="hola"] #pillars .pillar.is-showing .pillar-row {
+  padding-inline-start: var(--space-xl);
+  background-size: 100% 100%;
+}
+
+[data-skin="hola"] #pillars .pillar.is-showing .pillar-row::before {
+  opacity: 1;
+}
+
+[data-skin="hola"] #pillars .pillar-row__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-2xl);
+}
+
+[data-skin="hola"] #pillars .pillar-row__index {
+  margin-inline-start: auto;
+}
+
+/* title: pp__brand */
+[data-skin="hola"] #pillars .pillar-title {
+  margin: 0;
+  font: 800 clamp(1.75rem, 0.9rem + 4.4vw, 5.5rem)/0.95 var(--font-display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  padding-block-end: 0.06em;
+  color: var(--ink);
+}
+
+[data-skin="hola"] #pillars .pillar-title span[aria-hidden="true"] {
+  margin-inline: 0;
+}
+
+[data-skin="hola"] #pillars .pillar-card {
+  --c-ground: #1c1b19;
+  --c-fore: #f4f1ea;
+  --c-muted: #9a968e;
+  --c-accent: #67fd5a;
+  /* tokens the ruler and copy read */
+  --ink: var(--c-fore);
+  --ink-muted: var(--c-muted);
+  --signal-solid: var(--c-accent);
+  --pillar-quiet: var(--c-muted);
+  --ruler-quiet: var(--c-muted);
+  --line: color-mix(in srgb, var(--c-fore) 18%, transparent);
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  inline-size: clamp(340px, 26vw, 380px);
+  /* 340 = narrowest card that fits the full-size wordmark with its gaps */
+  aspect-ratio: 4 / 5;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  color: var(--c-fore);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--c-fore) 16%, transparent) 1px, transparent 1.6px) 6px 6px / 20px 20px,
+    var(--c-ground);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 48px -16px rgba(10, 10, 10, 0.45);
+}
+
+[data-skin="hola"] #pillars .pillar-card--paper {
+  --c-ground: #f4f1ea;
+  --c-muted: #67635c;
+}
+
+[data-skin="hola"] #pillars .pillar-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 400 11px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+[data-skin="hola"] #pillars .pillar-card__signal {
+  inline-size: 8px;
+  block-size: 8px;
+  background: #67fd5a;
+}
+
+/* ruler: flat inside the card */
+[data-skin="hola"] #pillars .pillar-card .hl-ruler {
+  position: relative;
+  z-index: 1;
+  padding: 10px 12px 8px;
+  background: color-mix(in srgb, var(--c-fore) 6%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 10px;
+}
+
+/* the wordmark: Departure Mono, centred in the space between ruler and glass,
+   with equal gaps above and below. The mark is a size container; the glyph's
+   size is the smaller of 56% of the card width and the height that leaves a
+   12px gap each side (on top of the card's 12px flex gap). line-height 0.7273
+   (cap 400 / em 550) makes the line box exactly the cap height, so the gaps are true. */
+[data-skin="hola"] #pillars .pillar-card__mark {
+  flex: 1 1 0;
+  min-block-size: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  z-index: 0;
+  color: var(--c-fore);
+  pointer-events: none;
+}
+
+[data-skin="hola"] #pillars .pillar-card__glyph {
+  font: 400 min(56cqi, (100cqh - 24px) / 0.7273)/0.7273 var(--font-pixel);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* glass panel over the wordmark: 8px padding */
+[data-skin="hola"] #pillars .pillar-card .pillar-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--c-ground) 45%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 color-mix(in srgb, var(--c-fore) 14%, transparent);
+}
+
+[data-skin="hola"] #pillars .pillar-card__title {
+  margin: 0;
+  font: 700 12px/16px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-fore);
+}
+
+[data-skin="hola"] #pillars .pillar-card .pillar-body p:not(.pillar-card__title) {
+  margin: 0;
+  max-inline-size: none;
+  font: 400 12px/18px var(--font-mono);
+  color: color-mix(in srgb, var(--c-fore) 82%, var(--c-ground));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-skin="hola"] #pillars .pillar-card {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 40;
+    /* under the nav (50) */
+    opacity: 0;
+    scale: 0.8;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transition: opacity 300ms var(--card-ease), scale 450ms var(--card-ease);
+  }
+
+  [data-skin="hola"] #pillars .pillar.is-showing .pillar-card {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-skin="hola"].js #pillars .pillar:not(.is-showing) .hl-ruler__band {
+      transform: scaleX(0);
+      transition: none;
+    }
+
+    [data-skin="hola"].js #pillars .pillar:not(.is-showing) .hl-ruler__mark {
+      inset-inline-start: 50%;
+      transition: none;
+    }
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  [data-skin="hola"] #pillars .pillar-row {
+    padding-block-end: var(--space-lg);
+  }
+
+  [data-skin="hola"] #pillars .pillar-card {
+    inline-size: min(100%, 380px);
+    margin-block-end: var(--space-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="hola"] #pillars :is(.pillar-row, .pillar-row::before, .pillar-card) {
+    transition: none;
+  }
+}
+
+@media print {
+  [data-skin="hola"] #pillars .pillar-card {
+    position: static;
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Pillars, quieter: ruler words and numbers, and the pillar paragraph.
+   State_1: slate 85% into cream (#646c78) = 4.66:1 on cream, 5.08:1 on
+   the ruler: as light as AA allows. State_0: the muted cream (4.95:1 on
+   blue) is already at the limit, so it stays. The accent end numbers and
+   the 1+1 read-out keep their accent. */
+:root[data-skin="hola"] .pillars {
+  --pillar-quiet: var(--ink-muted);
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) .pillars {
+  --pillar-quiet: color-mix(in srgb, var(--hl-slate) 85%, var(--hl-cream));
+}
+
+[data-skin="hola"] .hl-ruler__labels,
+[data-skin="hola"] .hl-ruler__nums,
+[data-skin="hola"] .pillar-body p {
+  color: var(--pillar-quiet);
+}
+
+/* Ruler words and numbers, quieter still. The rulers are decoration
+   (aria-hidden; each title says the same in words), so WCAG's incidental-
+   text exception applies and they can sit below AA. 60% mixes:
+   State_1 slate into cream, State_0 cream into blue. Accents unchanged. */
+:root[data-skin="hola"] .pillars {
+  --ruler-quiet: color-mix(in srgb, var(--hl-cream) 60%, var(--hl-electric));
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) .pillars {
+  --ruler-quiet: color-mix(in srgb, var(--hl-slate) 60%, var(--hl-cream));
+}
+
+[data-skin="hola"] :is(.hl-ruler__labels, .hl-ruler__nums) {
+  color: var(--ruler-quiet);
+}
+
+/* "/" in the pillar titles: almost-black blue, both modes.
+   16.6:1 on cream; 2.67:1 on the electric ground (State_0), where it is
+   a quiet joiner between two cream words. aria-hidden: screen readers
+   hear "and" / "or" from the sr-only span instead. */
+[data-skin="hola"] .pillar-title > span[aria-hidden="true"] {
+  color: var(--hl-ink-navy);
+}
+
+/* ---- the one hard-coded blue: the cream pillar hover card's ruler accent ---- */
+[data-skin="hola"] #pillars .pillar-card--paper {
+  --c-accent: #2b2622;
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) #pillars .pillar-title {
+  color: #2b2622;
+}
+
+[data-skin="hola"] #pillars .pillar-card--paper {
+  --c-fore: #2b2622;
+}

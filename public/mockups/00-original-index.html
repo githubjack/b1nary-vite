@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary — Build without compromise</title>
+<meta name="description" content="Binary — bespoke web design and digital identity for brands that demand excellence. Stunning aesthetics and flawless engineering, without the trade-off.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" href="00-original/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="00-original/css/landing.css">
+
+<!-- Set theme before paint so the page never flashes the wrong state -->
+<script>
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem('binary-theme'); } catch {}
+    const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = saved ?? (systemDark ? 'dark' : 'light');
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+
+  <div class="hero-panels" aria-hidden="true">
+    <div class="hero-panel hero-panel--0"><span class="hero-panel-label">design</span><span class="hero-panel-state">state_0</span></div>
+    <div class="hero-panel hero-panel--1"><span class="hero-panel-label">engineering</span><span class="hero-panel-state">state_1</span></div>
+    <p class="hero-wordmark">BINARY</p>
+    <p class="hero-hint">[ scroll to switch state ]</p>
+  </div>
+
+<a class="u-skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================
+     NAV — glassy, fixed
+     ============================================ -->
+<header class="nav">
+  <div class="nav-row u-container">
+    <a class="nav-brand" href="#top" aria-label="Binary — home">
+      <svg class="nav-mark" viewBox="0 0 191 192" aria-hidden="true" focusable="false">
+        <polygon points="52.18 0 191 0 191 163.68 164 164 164 26 52 26 52.18 0"></polygon>
+        <polygon points="0 0 25.48 0 25 165 164 164 164 191 1 192 0 0"></polygon>
+        <rect x="52" y="52.02" width="87" height="84.98"></rect>
+      </svg>
+      <span class="nav-word">Binary</span>
+    </a>
+
+    <div class="nav-actions">
+      <button class="switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme">
+        <span class="switch-track" aria-hidden="true">
+          <span class="switch-thumb"><span class="switch-face">0</span><span class="switch-face">1</span></span>
+        </span>
+        <span class="switch-led" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <button class="nav-menu" id="navMenu" type="button" aria-expanded="false" aria-controls="primaryNav">menu</button>
+
+    <nav class="nav-links" id="primaryNav" aria-label="Primary">
+      <div class="nav-drop" data-drop>
+        <button class="nav-drop-toggle" id="navDropToggle" type="button" aria-expanded="false" aria-controls="navDropPanel" aria-label="On this page">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
+        </button>
+        <ul class="nav-drop-panel" id="navDropPanel" role="list">
+          <li><a href="#pillars" data-decrypt="hover">pillars</a></li>
+          <li><a href="/services" data-decrypt="hover">services</a></li>
+          <li><a href="#manifesto" data-decrypt="hover">manifesto</a></li>
+          <li><a href="#testimonials" data-decrypt="hover">clients</a></li>
+        </ul>
+      </div>
+      <a href="#about" data-decrypt="hover">about</a>
+      <a href="#work" data-decrypt="hover">work</a>
+      <a href="/services" data-decrypt="hover">services</a>
+      <a href="#contact" data-decrypt="hover">contact</a>
+    </nav>
+
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================
+       HERO — split black/white panels part on scroll
+       ============================================ -->
+  <section class="hero" id="top">
+    <div class="hero-sticky">
+
+      <div class="hero-content u-container">
+        <p class="eyebrow is-cube-tagged" data-decrypt>digital brand identity &amp; web design</p>
+        <h1 class="hero-title">
+          Build without <span class="u-underline">compromise</span><span class="u-accent-dot">.</span>
+        </h1>
+        <p class="hero-sub">
+          Bespoke web design and digital identity for brands that demand excellence.
+          Stunning aesthetics and flawless engineering — you don't have to choose.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#contact">Start a project</a>
+          <a class="btn btn-raised" href="#pillars">How it works</a>
+        </div>
+        <ul class="hero-meta" aria-label="Binary in three states">
+          <li><span>01</span> design</li>
+          <li><span>10</span> code</li>
+          <li><span>11</span> both, always</li>
+        </ul>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- ============================================
+       CLIENTS — social proof marquee
+       Names set as type (not logos) to stay on-brand.
+       Second list is a visual duplicate for the seamless loop.
+       ============================================ -->
+  <section class="clients" id="clients" aria-labelledby="clients-title">
+    <div class="u-container clients-head">
+      <p class="eyebrow" id="clients-title">trusted by brands &amp; agencies</p>
+      <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="Pause the client names">pause</button>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li>Activision</li>
+          <li>Kiss FM</li>
+          <li>HarperCollins</li>
+          <li>New Musical Express</li>
+          <li>Euromoney</li>
+          <li>National Express</li>
+          <li>McDonald's</li>
+          <li>HSBC</li>
+          <li>First Direct</li>
+          <li>Sky Player</li>
+          <li>Sandoz</li>
+          <li>Nissan</li>
+          <li>Wrigley's</li>
+          <li>Expedia</li>
+          <li>PlayStation</li>
+          <li>Cheltenham &amp; Gloucester</li>
+          <li>AIB</li>
+          <li>Ogilvy &amp; Mather</li>
+          <li>Philips</li>
+          <li>Bestinvest</li>
+          <li>Razorfish</li>
+          <li>VCCP</li>
+          <li>TBWA</li>
+          <li>TUI</li>
+          <li>National Archives</li>
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          <li>Activision</li>
+          <li>Kiss FM</li>
+          <li>HarperCollins</li>
+          <li>New Musical Express</li>
+          <li>Euromoney</li>
+          <li>National Express</li>
+          <li>McDonald's</li>
+          <li>HSBC</li>
+          <li>First Direct</li>
+          <li>Sky Player</li>
+          <li>Sandoz</li>
+          <li>Nissan</li>
+          <li>Wrigley's</li>
+          <li>Expedia</li>
+          <li>PlayStation</li>
+          <li>Cheltenham &amp; Gloucester</li>
+          <li>AIB</li>
+          <li>Ogilvy &amp; Mather</li>
+          <li>Philips</li>
+          <li>Bestinvest</li>
+          <li>Razorfish</li>
+          <li>VCCP</li>
+          <li>TBWA</li>
+          <li>TUI</li>
+          <li>National Archives</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PILLARS — the three "vs" that aren't
+       ============================================ -->
+  <section class="pillars" id="pillars" data-split>
+    <div class="u-container split-grid">
+      <div class="split-a">
+        <figure class="stamp" aria-hidden="true">
+          <img src="00-original/assets/img/01-no-trade-offs.webp" alt="" width="90" height="80" loading="lazy" decoding="async">
+        </figure>
+        <p class="eyebrow" data-decrypt>01 — no trade-offs</p>
+        <h2 class="section-title">Most projects force a choice. We don't take one.</h2>
+      </div>
+      <p class="split-b section-lede">
+        "Without compromise" isn't a tagline — it's three decisions most agencies make for you,
+        quietly, halfway through the build. Here's what we refuse to trade.
+      </p>
+    </div>
+
+    <ol class="pillar-list u-container">
+      <li class="pillar" data-reveal>
+        <div class="pillar-pair" aria-hidden="true">
+          <span>Design</span><span class="led"></span><span class="pillar-and">+</span><span class="led"></span><span>Function</span>
+        </div>
+        <div class="pillar-body">
+          <h3 class="pillar-title">Design <span class="u-sr-only">and</span><span aria-hidden="true">vs.</span> functionality</h3>
+          <p>A site doesn't have to be boring to be fast. You get bespoke visual storytelling
+            with lightning-fast load speeds.</p>
+        </div>
+      </li>
+      <li class="pillar" data-reveal>
+        <div class="pillar-pair" aria-hidden="true">
+          <span>Custom</span><span class="led"></span><span class="pillar-and">+</span><span class="led"></span><span>Scalable</span>
+        </div>
+        <div class="pillar-body">
+          <h3 class="pillar-title">Templates <span aria-hidden="true">vs.</span><span class="u-sr-only">or</span> custom code</h3>
+          <p>No restrictive themes or rigid templates. Your site is built to match your brand's
+            identity exactly — nothing borrowed, nothing bolted on.</p>
+        </div>
+      </li>
+      <li class="pillar" data-reveal>
+        <div class="pillar-pair" aria-hidden="true">
+          <span>Desktop</span><span class="led"></span><span class="pillar-and">+</span><span class="led"></span><span>Mobile</span>
+        </div>
+        <div class="pillar-body">
+          <h3 class="pillar-title">Desktop <span aria-hidden="true">vs.</span><span class="u-sr-only">and</span> mobile</h3>
+          <p>Designed mobile-first, perfected at every viewport. Flawless on the phone in a
+            client's pocket and the monitor on their desk.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================================
+       SERVICES — three raised modules
+       ============================================ -->
+  <section class="services" id="services" data-split>
+    <div class="u-container split-grid">
+      <div class="split-a">
+        <figure class="stamp" aria-hidden="true">
+          <img src="00-original/assets/img/02-services.webp" alt="" width="90" height="80" loading="lazy" decoding="async">
+        </figure>
+        <p class="eyebrow" data-decrypt>02 — services</p>
+        <h2 class="section-title">One workflow. Three layers of craft.</h2>
+      </div>
+      <p class="split-b section-lede">
+        Every engagement runs through the same uncompromising pipeline — identity, engineering,
+        and the foundations that keep a site performing long after launch.
+      </p>
+    </div>
+
+    <div class="service-grid u-container">
+      <article class="service-card" data-reveal>
+        <header class="service-head">
+          <span class="service-index">01</span>
+          <span class="service-status"><span class="led led--sm"></span>design</span>
+        </header>
+        <h3 class="service-title">The Creative Suite</h3>
+        <ul class="service-list">
+          <li>Full visual brand development</li>
+          <li>Bespoke typography &amp; layout</li>
+          <li>Custom icon kits</li>
+          <li>Scroll-triggered motion</li>
+        </ul>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <header class="service-head">
+          <span class="service-index">10</span>
+          <span class="service-status"><span class="led led--sm"></span>build</span>
+        </header>
+        <h3 class="service-title">The Performance Engine</h3>
+        <ul class="service-list">
+          <li>Hand-built, modern front-end</li>
+          <li>Headless CMS integrations</li>
+          <li>Top-tier PageSpeed scores</li>
+          <li>No template overhead</li>
+        </ul>
+      </article>
+
+      <article class="service-card" data-reveal>
+        <header class="service-head">
+          <span class="service-index">11</span>
+          <span class="service-status"><span class="led led--sm"></span>grow</span>
+        </header>
+        <h3 class="service-title">The Growth Foundation</h3>
+        <ul class="service-list">
+          <li>Clean semantic HTML for SEO</li>
+          <li>Strict security compliance</li>
+          <li>Accessible by default</li>
+          <li>Clean handoff &amp; training</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================
+       MANIFESTO — chiaroscuro statement
+       ============================================ -->
+  <section class="manifesto" id="manifesto">
+    <div class="u-container manifesto-inner">
+      <figure class="stamp" aria-hidden="true">
+        <img src="00-original/assets/img/03-manifesto.webp" alt="" width="90" height="80" loading="lazy" decoding="async">
+      </figure>
+      <p class="eyebrow" data-decrypt>03 — manifesto</p>
+      <blockquote class="manifesto-quote" data-reveal>
+        <p>Too many studios make you choose between a beautiful design and a fast website.
+          We build <em>without compromise</em> — award-worthy aesthetics with flawless, modern engineering.</p>
+      </blockquote>
+
+      <dl class="metrics" data-reveal>
+        <div class="metric metric--lit">
+          <dt>performance target</dt>
+          <dd>100</dd>
+        </div>
+        <div class="metric">
+          <dt>templates used</dt>
+          <dd>0</dd>
+        </div>
+        <div class="metric">
+          <dt>hands, design to deploy</dt>
+          <dd>1</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TESTIMONIALS — what clients say
+       ============================================ -->
+  <section class="testimonials" id="testimonials" data-split>
+    <div class="u-container split-grid">
+      <div class="split-a">
+        <p class="eyebrow" data-decrypt>04 — what clients say</p>
+        <h2 class="section-title">Proof, not promises.</h2>
+      </div>
+      <p class="split-b section-lede">
+        From global brands to the agencies behind them — the people who've shipped with Binary,
+        on what building without compromise actually looks like.
+      </p>
+    </div>
+
+    <div class="quote-grid u-container">
+        <!-- PLACEHOLDER — replace quote, name, role and company with a real, approved testimonial -->
+        <figure class="quote-card" data-reveal>
+          <span class="quote-index">01</span>
+          <blockquote class="quote-text">
+            <p>[Placeholder] What changed after working together — the result, in the client's own words.</p>
+          </blockquote>
+          <figcaption class="quote-by">
+            <span class="quote-avatar" aria-hidden="true">—</span>
+            <span>
+              <span class="quote-name">[Client name]</span>
+              <span class="quote-role">[Role], [Company]</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <!-- PLACEHOLDER — replace quote, name, role and company with a real, approved testimonial -->
+        <figure class="quote-card" data-reveal>
+          <span class="quote-index">10</span>
+          <blockquote class="quote-text">
+            <p>[Placeholder] What the process felt like — speed, communication, how design and build stayed in sync.</p>
+          </blockquote>
+          <figcaption class="quote-by">
+            <span class="quote-avatar" aria-hidden="true">—</span>
+            <span>
+              <span class="quote-name">[Client name]</span>
+              <span class="quote-role">[Role], [Company]</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <!-- PLACEHOLDER — replace quote, name, role and company with a real, approved testimonial -->
+        <figure class="quote-card" data-reveal>
+          <span class="quote-index">11</span>
+          <blockquote class="quote-text">
+            <p>[Placeholder] Why they'd recommend Binary — the one thing they couldn't get elsewhere.</p>
+          </blockquote>
+          <figcaption class="quote-by">
+            <span class="quote-avatar" aria-hidden="true">—</span>
+            <span>
+              <span class="quote-name">[Client name]</span>
+              <span class="quote-role">[Role], [Company]</span>
+            </span>
+          </figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACT — raised CTA panel
+       ============================================ -->
+  <section class="contact" id="contact">
+    <div class="u-container">
+      <div class="contact-panel" data-reveal>
+        <p class="eyebrow is-cube-tagged" data-decrypt>05 — start a project</p>
+        <h2 class="section-title contact-title">Your brand doesn't compromise on quality. Your website shouldn't either.</h2>
+        <p class="contact-copy">
+          High-performance digital experiences that look stunning and turn visitors into customers.
+          A 30-minute call is enough to know if we're a fit.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="mailto:hello@b1nary.xyz?subject=New%20project">Start a project</a>
+          <a class="btn btn-raised" href="mailto:hello@b1nary.xyz">hello@b1nary.xyz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="u-container footer-row">
+    <p class="footer-tag">Build without compromise. Bespoke web design and digital identity
+      for brands that demand excellence.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#pillars" data-decrypt="hover">pillars</a>
+      <a href="/services" data-decrypt="hover">services</a>
+      <a href="#manifesto" data-decrypt="hover">manifesto</a>
+      <a href="#testimonials" data-decrypt="hover">clients</a>
+      <a href="#contact" data-decrypt="hover">contact</a>
+    </nav>
+  </div>
+  <p class="footer-word" aria-hidden="true">BINARY</p>
+  <div class="u-container footer-base">
+    <span>© 2026 Binary</span>
+    <span><span class="led led--sm"></span> state: 1 — available for new work</span>
+  </div>
+</footer>
+
+<div class="cursor is-hidden" aria-hidden="true"><span class="cursor-dot"></span></div>
+
+<script src="00-original/js/landing.js" defer></script>
+</body>
+</html>

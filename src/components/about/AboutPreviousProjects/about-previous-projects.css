@@ -1,0 +1,179 @@
+/* Previous projects — full-width rows; brand large, labels small
+   (motion values from work/WORK_LIST.md: 320ms, ease-out-quint indent) */
+.pp {
+  --row-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --row-ms: 320ms;
+}
+
+.pp__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block-end: 1px solid var(--ink);
+}
+
+.pp__item {
+  border-block-start: 1px solid var(--ink);
+}
+
+.pp__link {
+  position: relative;
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-xl);
+  padding-inline-start: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pp__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-2xl);
+}
+
+.pp__labels .bn-label {
+  transition: color var(--row-ms) ease;
+}
+
+.pp__date {
+  margin-inline-start: auto;
+}
+
+.pp__brand {
+  font: 700 clamp(2.5rem, 1.4rem + 4vw, 5.5rem)/0.95 var(--font-display);
+  padding-block-end: 0.06em;
+}
+
+/* the live bit, in the space the active row indents over */
+.pp__link::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-block-start: -3px;
+  border-radius: var(--radius-sm);
+  background: var(--signal-solid);
+  opacity: 0;
+  transition: opacity var(--row-ms) ease;
+}
+
+/* Pointer over the list: the hovered row indents; other rows keep full ink */
+.pp__link:is(:hover, .is-active) {
+  padding-inline-start: var(--space-xl);
+}
+
+.pp__link:is(:hover, .is-active)::before {
+  opacity: 1;
+}
+
+.pp__note {
+  margin-block-start: var(--space-xl);
+}
+
+.preview {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 40;
+  /* under the nav (50) */
+  inline-size: clamp(180px, 22vw, 300px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.preview__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (width < 36rem) {
+  .pp__date {
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp__link,
+  .pp__link::before,
+  .pp__labels .bn-label {
+    transition: none;
+  }
+}
+
+[data-skin="hola"] .pp__brand {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+/* Previous projects: a solid "<" before the outline title (decorative; the
+   empty alt keeps it out of the heading's accessible name). Blue in State_1;
+   in State_0 the ground is blue, so the signal token makes it cream. */
+[data-skin="hola"] #pp-title::before {
+  /* a drawn chevron, not the "<" glyph: the height of the capitals, sat on
+    the baseline, so it matches the P */
+  content: "" / "";
+  display: inline-block;
+  /* the rendered caps run ~4% taller than the font's cap-height metric and
+    sit ~1.7% below the baseline, so the chevron is matched to them */
+  block-size: 1.04cap;
+  inline-size: 0.66cap;
+  margin-inline-end: 0.12em;
+  vertical-align: -0.017cap;
+  background: var(--signal-solid);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 100'%3E%3Cpolygon points='64,0 64,25 25,50 64,75 64,100 0,61 0,39'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 100'%3E%3Cpolygon points='64,0 64,25 25,50 64,75 64,100 0,61 0,39'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Cards — flat, 2px, 1px rule; electric diagonal wash on hover */
+[data-skin="hola"] .preview {
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Previous projects — 2px rules, electric row wipe
+   State_1: project names in the electric blue */
+:root[data-skin="hola"]:not([data-theme="dark"]) .pp__brand {
+  color: #2b2622;
+}
+
+[data-skin="hola"] .pp__list {
+  border-block-end-width: 2px;
+}
+
+[data-skin="hola"] .pp__item {
+  border-block-start-width: 2px;
+}
+
+[data-skin="hola"] .pp__link {
+  background: linear-gradient(90deg, var(--signal-wash), transparent) no-repeat 0 0 / 0% 100%;
+  transition:
+    color 150ms ease,
+    padding-inline-start var(--row-ms) var(--row-ease),
+    background-size 500ms var(--hl-ease);
+}
+
+[data-skin="hola"] .pp__link:is(:hover, .is-active) {
+  background-size: 100% 100%;
+}
+
+[data-skin="hola"] .pp__link::before {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="hola"] .pp__link {
+    transition: none;
+  }
+}

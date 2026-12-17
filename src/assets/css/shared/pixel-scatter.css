@@ -1,0 +1,51 @@
+[data-skin="hola"]:where([data-page="index"]) :is([data-px], [data-px-corner]) {
+  position: relative;
+}
+
+.hl-px {
+  position: absolute;
+  pointer-events: none;
+  fill: var(--px, var(--signal-solid));
+}
+
+.hl-px--top {
+  inset-inline-start: 0;
+  inset-block-end: calc(100% - 1px);
+}
+
+/* 1px overlap: no seam */
+.hl-px--bottom {
+  inset-inline-start: 0;
+  inset-block-start: calc(100% - 1px);
+}
+
+.hl-px--corner {
+  --o: var(--px-cell, 16px);
+}
+
+.hl-px--tl {
+  inset-block-end: calc(100% - var(--o));
+  inset-inline-end: calc(100% - var(--o));
+}
+
+.hl-px--br {
+  inset-block-start: calc(100% - var(--o));
+  inset-inline-start: calc(100% - var(--o));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hl-px path {
+    opacity: 0;
+    transition: opacity 240ms steps(2) calc(var(--r, 0) * 20ms);
+  }
+
+  .hl-px.is-in path {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .hl-px {
+    display: none;
+  }
+}

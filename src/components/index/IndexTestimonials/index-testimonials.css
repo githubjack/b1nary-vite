@@ -1,0 +1,142 @@
+/* Testimonial */
+.bn-quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding: var(--space-2xl);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+  box-shadow: var(--neu-raised);
+}
+
+.bn-quote__mark {
+  font: 800 44px/.6 var(--font-display);
+  color: var(--ink);
+}
+
+.bn-quote__text {
+  margin: 0;
+  font: 600 17px/1.45 var(--font-display);
+  letter-spacing: -.01em;
+  color: var(--ink-soft);
+}
+
+.bn-quote__by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--line);
+}
+
+.bn-quote__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--neu-pressed);
+  display: grid;
+  place-items: center;
+  font: 400 11px/1 var(--font-pixel);
+  color: var(--ink-muted);
+}
+
+@layer components {
+  .testimonials {
+    padding-block: var(--space-section) 0;
+  }
+
+  .quote-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+}
+
+@layer components {
+  @media (width >=56rem) {
+    .quote-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+/* Testimonials: bn-quote is a <figure>, so drop the UA 40px inline margin
+   that set the cards inset from the service cards above */
+.quote-grid .bn-quote {
+  block-size: 100%;
+  margin: 0;
+}
+
+.bn-quote__by .bn-label {
+  line-height: 1.4;
+}
+
+.quote-grid > [data-reveal] {
+  display: grid;
+}
+
+:root[data-skin="hola"]:not([data-theme="dark"]) .bn-quote__mark {
+  color: var(--hl-electric);
+}
+
+/* Testimonial avatar, top right of each card (placeholder for now: swap the
+   <img src> per card). 56px circle, a ring of the card colour, then a 1px rule. */
+[data-skin="hola"] .hl-quote-avatar {
+  position: absolute;
+  inset-block-start: var(--space-2xl);
+  inset-inline-end: var(--space-2xl);
+  z-index: 1;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  background: var(--surface-alt);
+  box-shadow: 0 0 0 3px var(--surface-raised), 0 0 0 4px var(--line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin="hola"] .hl-quote-avatar {
+    box-shadow:
+      0 0 0 3px var(--surface-raised),
+      0 0 0 4px var(--line),
+      calc(cos(var(--hl-orbit)) * 3px) calc(sin(var(--hl-orbit)) * 3px) 6px 4px color-mix(in srgb, var(--ink) 22%, transparent);
+    animation: hl-avatar-orbit 8s linear infinite;
+  }
+
+  [data-skin="hola"] .quote-grid > :nth-child(2) .hl-quote-avatar {
+    animation-delay: -2.667s;
+  }
+
+  [data-skin="hola"] .quote-grid > :nth-child(3) .hl-quote-avatar {
+    animation-delay: -5.333s;
+  }
+
+  /* light: the cream card needs a stronger shadow for the orbit to read (dark keeps 22%) */
+  :root[data-skin="hola"]:not([data-theme="dark"]) .hl-quote-avatar {
+    box-shadow:
+      0 0 0 3px var(--surface-raised),
+      0 0 0 4px var(--line),
+      calc(cos(var(--hl-orbit)) * 3px) calc(sin(var(--hl-orbit)) * 3px) 6px 4px color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+}
+
+[data-skin="hola"] .testimonials {
+  padding-block-start: calc(var(--space-section) + 5 * 16px);
+}
+
+@media screen and (width >= 56rem) {
+  [data-skin="hola"] #testimonials .quote-grid {
+    column-gap: var(--space-4xl);
+  }
+}
+
+@property --hl-orbit { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@keyframes hl-avatar-orbit { to { --hl-orbit: 360deg; } }
+
+.bn-quote :is(.bn-quote__name, .bn-quote__role) {
+  line-height: 1.4;
+}
+
+.bn-quote__name {
+  display: block;
+}

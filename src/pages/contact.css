@@ -1,0 +1,25 @@
+[data-skin="hola"]:where([data-page="contact"]) :is(.sec-head__title, .contact-title) .hl-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+@supports not (-webkit-text-stroke: 1px) {
+  [data-skin="hola"]:where([data-page="contact"]) :is(.sec-head__title, .contact-title) .hl-outline {
+    color: var(--ink);
+  }
+}
+
+/* Form + social: keep the default page's depth, tinted per ground
+   (same raised / pressed pairs as the nav controls) */
+:root[data-skin="hola"]:not([data-theme="dark"]) :is(.cf, .social) {
+  --neu-raised: -6px -6px 14px #ffffff, 6px 6px 16px rgba(10, 10, 10, 0.1);
+  --neu-raised-sm: -3px -3px 8px #ffffff, 3px 3px 8px rgba(10, 10, 10, 0.1);
+  --neu-pressed: inset 3px 3px 7px rgba(10, 10, 10, 0.12), inset -3px -3px 7px #ffffff;
+}
+
+:root[data-skin="hola"][data-theme="dark"] :is(.cf, .social) {
+  --neu-raised: -6px -6px 14px rgba(255, 255, 255, 0.035), 6px 6px 18px rgba(0, 0, 0, 0.65);
+  --neu-raised-sm: -3px -3px 8px rgba(255, 255, 255, 0.035), 3px 3px 10px rgba(0, 0, 0, 0.6);
+  --neu-pressed: inset 3px 3px 8px rgba(0, 0, 0, 0.7), inset -3px -3px 8px rgba(255, 255, 255, 0.04);
+  --line-control: #6e6e68;
+}

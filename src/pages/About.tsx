@@ -1,14 +1,16 @@
-import React from "react";
-import AboutHeader from "../components/AboutHeader/AboutHeader";
-import AboutProfile from "../components/AboutProfile/AboutProfile";
+import AboutDeptMarquee from '../components/about/AboutDeptMarquee/AboutDeptMarquee'
+import AboutIntro from '../components/about/AboutIntro/AboutIntro'
+import AboutPreviousProjects from '../components/about/AboutPreviousProjects/AboutPreviousProjects'
+import AboutWhosWho from '../components/about/AboutWhosWho/AboutWhosWho'
+import './about.css'
 
-const About: React.FC = () => {
-    return (
-        <div>
-            <AboutHeader />
-            <AboutProfile />
-        </div>
-    );
-};
-
-export default About;
+export default function About() {
+  return (
+    <main id="main" tabIndex={-1}>
+      <AboutIntro />
+      <AboutWhosWho />
+      <AboutDeptMarquee />
+      <AboutPreviousProjects />
+    </main>
+  )
+}

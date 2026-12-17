@@ -1,0 +1,83 @@
+/* fonts: woff2 first (68% smaller), original TTF/OTF as fallback */
+/* Binary tokens — compiled from tokens.json for local use. */
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/PlusJakartaSans-wght.woff2") format("woff2"),url("fonts/PlusJakartaSans-wght.ttf") format("truetype");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Regular.woff2") format("woff2"),url("fonts/JetbrainsMonoRegular-RpvmM.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Bold.woff2") format("woff2"),url("fonts/JetbrainsMonoBold-51Xez.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Departure Mono";src:url("fonts/DepartureMono-Regular.woff2") format("woff2"),url("fonts/DepartureMono-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+:root,[data-theme="light"]{
+  --white:#f5f5f0;
+  --black:#0c0c0ce6;
+  --signal:#67fd5ae6;
+  --surface:#f5f5f0;
+  --surface-alt:#f2f2ed;
+  --surface-raised:#fcfcfa;
+  --surface-inverse:#0e0e0e;
+  --ink:#0e0e0e;
+  --ink-soft:#383837;
+  --ink-muted:#6b6b66;
+  --ink-inverse:#f2f2ed;
+  --line:#deded9;
+  --line-control:#8a8a85;
+  --highlight:#ffffff;
+  --shade:rgba(14, 14, 14, 0.12);
+  --signal-solid:#67fd5a;
+  --on-signal:#0e0e0e;
+  --signal-wash:rgba(103, 253, 90, 0.16);
+  --led:#f2a613;
+  --focus:#0e0e0e;
+  --neu-raised:-6px -6px 14px #ffffff, 6px 6px 16px rgba(14, 14, 14, 0.10);
+  --neu-raised-sm:-3px -3px 8px #ffffff, 3px 3px 8px rgba(14, 14, 14, 0.10);
+  --neu-pressed:inset 3px 3px 7px rgba(14, 14, 14, 0.12), inset -3px -3px 7px #ffffff;
+  --neu-float:0 1px 0 #ffffff inset, 0 28px 48px -20px rgba(14, 14, 14, 0.28);
+  --signal-glow:0 0 0 1px rgba(103, 253, 90, 0.55), 0 0 24px rgba(103, 253, 90, 0.45);
+}
+[data-theme="dark"]{
+  --white:#f5f5f0;
+  --black:#0c0c0ce6;
+  --signal:#67fd5ae6;
+  --surface:#0e0e0e;
+  --surface-alt:#111111;
+  --surface-raised:#1b1b1b;
+  --surface-inverse:#f5f5f0;
+  --ink:#f2f2ed;
+  --ink-soft:#c8c8c3;
+  --ink-muted:#8f8f8a;
+  --ink-inverse:#0e0e0e;
+  --line:#262626;
+  --line-control:#6e6e68;
+  --highlight:#262626;
+  --shade:rgba(0, 0, 0, 0.6);
+  --signal-solid:#67fd5a;
+  --on-signal:#0e0e0e;
+  --signal-wash:rgba(103, 253, 90, 0.12);
+  --led:#f2a613;
+  --focus:#67fd5a;
+  --neu-raised:-6px -6px 14px rgba(255, 255, 255, 0.035), 6px 6px 18px rgba(0, 0, 0, 0.65);
+  --neu-raised-sm:-3px -3px 8px rgba(255, 255, 255, 0.035), 3px 3px 10px rgba(0, 0, 0, 0.6);
+  --neu-pressed:inset 3px 3px 8px rgba(0, 0, 0, 0.7), inset -3px -3px 8px rgba(255, 255, 255, 0.04);
+  --neu-float:0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 28px 48px -20px rgba(0, 0, 0, 0.8);
+  --signal-glow:0 0 0 1px rgba(103, 253, 90, 0.55), 0 0 24px rgba(103, 253, 90, 0.45);
+}
+:root{
+  --space-sm:4px;
+  --space-md:8px;
+  --space-lg:12px;
+  --space-xl:16px;
+  --space-2xl:24px;
+  --space-3xl:32px;
+  --space-4xl:48px;
+  --space-5xl:64px;
+  --space-6xl:128px;
+  --radius-sm:2px;
+  --radius-md:4px;
+  --radius-lg:8px;
+  --radius-xl:16px;
+  --radius-2xl:28px;
+  --radius-pill:999px;
+  --dur-flip:120ms;
+  --dur-move:240ms;
+  --dur-scene:640ms;
+  --font-display:"Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-pixel:"Departure Mono", "JetBrains Mono", ui-monospace, monospace;
+}

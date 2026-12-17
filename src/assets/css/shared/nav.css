@@ -1,0 +1,568 @@
+/* Logo mark: pair both SVGs (ink + white), the theme shows one */
+.bn-logo {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+}
+
+.bn-logo--on-dark {
+  display: none;
+}
+
+[data-theme="dark"] .bn-logo--on-light {
+  display: none;
+}
+
+[data-theme="dark"] .bn-logo--on-dark {
+  display: inline-block;
+}
+
+@layer components {
+  /* Nav */
+  .nav {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 50;
+    background: color-mix(in oklch, var(--canvas) 72%, transparent);
+    backdrop-filter: blur(16px) saturate(1.2);
+    border-block-end: 1px solid var(--hairline);
+  }
+
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-block-size: 4.25rem;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-head);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 2.25rem;
+    font-size: var(--fs-small);
+    text-transform: lowercase;
+    letter-spacing: 0.06em;
+  }
+
+  .nav-links a {
+    padding-block: 0.6875rem;
+    /* 44px tall target */
+    color: var(--ink-body);
+    transition: color var(--dur-move) var(--ease-out);
+  }
+}
+
+@layer components {
+  @media (hover: hover) {
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+  }
+}
+
+@layer components {
+  @media (width >=52rem) {
+    .nav-links {
+      display: flex;
+    }
+  }
+}
+
+@layer components {
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    /* auto start margin pushes the actions (and the links after them) right;
+      end margin + row gap give clear air before the links */
+    margin-inline: auto 1rem;
+  }
+
+  .nav-menu {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    /* 44px target */
+    padding-inline: 1em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-radius: 999px;
+    box-shadow: var(--raised-sm);
+    cursor: pointer;
+  }
+
+  .nav-menu:active {
+    transform: scale(0.97);
+    box-shadow: var(--inset);
+  }
+
+  .nav-menu[aria-expanded="true"] {
+    box-shadow: var(--inset);
+  }
+}
+
+@layer components {
+  @media (width >=52rem) {
+    .nav-menu {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  @media (width < 52rem) {
+    .nav-links.is-open {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0.5rem var(--container-pad) 1.25rem;
+      background: var(--canvas);
+      backdrop-filter: blur(16px);
+      border-block-end: 1px solid var(--hairline);
+      font-size: var(--fs-body);
+    }
+
+    .nav-links.is-open a {
+      padding-block: 0.75rem;
+      border-block-end: 1px solid var(--hairline);
+    }
+  }
+}
+
+@layer components {
+  .nav-drop {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-drop-toggle {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    /* 44px target */
+    block-size: 2.75rem;
+    border-radius: 999px;
+    color: var(--ink-body);
+    box-shadow: var(--raised-sm);
+    cursor: pointer;
+    transition: color var(--dur-move) var(--ease-out), box-shadow var(--dur-move) var(--ease-out);
+  }
+
+  .nav-drop-toggle svg {
+    inline-size: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: rotate var(--dur-move) var(--ease-out);
+  }
+
+  .nav-drop-toggle:active {
+    box-shadow: var(--inset);
+  }
+
+  .nav-drop-panel {
+    position: absolute;
+    inset-block-start: calc(100% + 0.75rem);
+    inset-inline-start: 50%;
+    z-index: 60;
+    display: grid;
+    min-inline-size: 11rem;
+    padding: 0.5rem;
+    margin: 0;
+    list-style: none;
+    background: var(--canvas);
+    border-radius: 1.25rem;
+    box-shadow: var(--raised);
+    /* closed state */
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% -0.5rem;
+    transition: opacity var(--dur-move) var(--ease-out), translate var(--dur-move) var(--ease-out), visibility 0s linear var(--dur-move);
+    /* invisible bridge so the pointer can travel from arrow to panel */
+  }
+
+  .nav-drop-panel::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: 0.75rem;
+  }
+
+  .nav-drop-panel a {
+    display: block;
+    padding: 0.6875rem 1rem;
+    border-radius: 0.75rem;
+    white-space: nowrap;
+  }
+}
+
+@layer components {
+  @media (hover: hover) {
+    .nav-drop-panel a:hover {
+      background: color-mix(in oklch, var(--ink) 6%, transparent);
+    }
+  }
+}
+
+@layer components {
+  /* open: click/tap, hover, or keyboard focus inside */
+  :is(.nav-drop:has(.nav-drop-toggle[aria-expanded="true"]),.nav-drop:has(.nav-drop-panel a:focus-visible)) .nav-drop-panel {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+    transition: opacity var(--dur-move) var(--ease-out), translate var(--dur-move) var(--ease-out), visibility 0s;
+  }
+
+  :is(.nav-drop:has(.nav-drop-toggle[aria-expanded="true"]),.nav-drop:has(.nav-drop-panel a:focus-visible)) .nav-drop-toggle {
+    color: var(--ink);
+    box-shadow: var(--inset);
+  }
+
+  :is(.nav-drop:has(.nav-drop-toggle[aria-expanded="true"]),.nav-drop:has(.nav-drop-panel a:focus-visible)) svg {
+    rotate: 180deg;
+  }
+}
+
+@layer components {
+  @media (hover: hover) and (width >= 52rem) {
+    .nav-drop:hover .nav-drop-panel {
+      opacity: 1;
+      visibility: visible;
+      translate: -50% 0;
+      transition: opacity var(--dur-move) var(--ease-out), translate var(--dur-move) var(--ease-out), visibility 0s;
+    }
+
+    .nav-drop:hover .nav-drop-toggle {
+      color: var(--ink);
+      box-shadow: var(--inset);
+    }
+
+    .nav-drop:hover svg {
+      rotate: 180deg;
+    }
+  }
+}
+
+@layer components {
+  @media (width < 52rem) {
+    .nav-links.is-open .nav-drop {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+      padding-block: 0.5rem;
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .nav-links.is-open .nav-drop-panel {
+      position: static;
+      translate: none;
+      box-shadow: none;
+      background: none;
+      padding: 0;
+      display: none;
+    }
+
+    :is(.nav-links.is-open .nav-drop-panel) a {
+      border-block-end: 0;
+      padding-inline: 1rem;
+    }
+
+    .nav-links.is-open .nav-drop:has([aria-expanded="true"]) .nav-drop-panel {
+      display: grid;
+      translate: none;
+    }
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    .nav-drop-panel,
+    .nav-drop-toggle svg {
+      transition: none;
+    }
+  }
+}
+
+/* Nav: BitToggle as the state switch, logo pair from assets/Logos */
+.nav-brand {
+  gap: var(--space-md);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.nav-brand .bn-logo {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* Nav: solid paper bar, no glass (matches the work pages) */
+:where([data-tint]) .nav {
+  background: var(--surface);
+  backdrop-filter: none;
+}
+
+/* Nav — current page (Nav README: bold ink + ▮ marker) */
+:where([data-tint]) .nav-links a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+:where([data-tint]) .nav-links a[aria-current="page"]::before {
+  content: "▮";
+  margin-inline-end: 4px;
+  color: var(--ink);
+}
+
+:root:where([data-tint])[data-theme="dark"] .nav-links a[aria-current="page"]::before {
+  color: var(--signal-solid);
+}
+
+[data-skin="hola"]:where([data-page="index"]) .nav {
+  --raised: var(--neu-raised);
+  --raised-sm: var(--neu-raised-sm);
+  --inset: var(--neu-pressed);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--line);
+}
+
+@media (width < 52rem) {
+  [data-skin="hola"]:where([data-page="index"]) .nav,
+  [data-skin="hola"]:where([data-page="index"]) .nav-links.is-open,
+  [data-skin="hola"]:where([data-page="index"]) .nav-links.is-open .nav-drop {
+    border-block-end: 0;
+  }
+}
+
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) .nav {
+  --neu-raised: -6px -6px 14px var(--hl-white), 6px 6px 16px color-mix(in srgb, var(--hl-black) 10%, transparent);
+  --neu-raised-sm: -3px -3px 8px var(--hl-white), 3px 3px 8px color-mix(in srgb, var(--hl-black) 10%, transparent);
+  --neu-pressed: inset 3px 3px 7px color-mix(in srgb, var(--hl-black) 12%, transparent), inset -3px -3px 7px var(--hl-white);
+}
+
+:root:where([data-page="index"])[data-skin="hola"][data-theme="dark"] .nav {
+  --neu-raised: -6px -6px 14px color-mix(in srgb, var(--hl-glow-hi) 45%, transparent), 6px 6px 16px color-mix(in srgb, var(--hl-glow-lo) 60%, transparent);
+  --neu-raised-sm: -3px -3px 8px color-mix(in srgb, var(--hl-glow-hi) 45%, transparent), 3px 3px 8px color-mix(in srgb, var(--hl-glow-lo) 55%, transparent);
+  --neu-pressed: inset 3px 3px 7px color-mix(in srgb, var(--hl-glow-lo) 55%, transparent), inset -3px -3px 7px color-mix(in srgb, var(--hl-glow-hi) 35%, transparent);
+  --line-control: color-mix(in srgb, var(--hl-white) 30%, transparent);
+}
+
+/* Wordmark: Departure Mono, 11px, uppercase */
+[data-skin="hola"] .nav-word {
+  font: 400 11px/1 var(--font-pixel);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Mobile menu on top. The nav is fixed at z 50 and the intro panels at
+   z 60, so the open menu (inside the nav's stacking context) sat under
+   the blue intro panel. While the menu is open, lift the whole nav above
+   everything on the page: panels 60, bits 61, skip link 200. */
+[data-skin="hola"]:where([data-page="index"]) .nav:has(.nav-links.is-open) {
+  z-index: 1000;
+}
+
+/* …and while it's open: the intro panels (blue banner + code rain) don't
+   render at all, so nothing bleeds through the nav's frosted bar, and the
+   cursor goes above the menu (nav 1000 → cursor 1100) */
+[data-skin="hola"]:has(.nav-links.is-open) .hero-panels {
+  visibility: hidden;
+}
+
+[data-skin="hola"]:where([data-page="index"]):has(.nav-links.is-open) .cursor {
+  z-index: 1100;
+}
+
+/* Logo link: 20px mark → 24px tall hit area (WCAG 2.2 target size, 2.5.8) */
+[data-skin="hola"]:where([data-page="index"]) .nav-brand {
+  padding-block: 2px;
+}
+
+/* Chrome */
+[data-skin="hola"]:where([data-page="about"]) .nav {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  transition: background-color 500ms var(--hl-ease), border-color 500ms var(--hl-ease);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--line);
+}
+
+:root:where([data-tint])[data-skin="hola"]:not([data-theme="dark"]) .nav {
+  --neu-raised: -6px -6px 14px #ffffff, 6px 6px 16px rgba(10, 10, 10, 0.1);
+  --neu-raised-sm: -3px -3px 8px #ffffff, 3px 3px 8px rgba(10, 10, 10, 0.1);
+  --neu-pressed: inset 3px 3px 7px rgba(10, 10, 10, 0.12), inset -3px -3px 7px #ffffff;
+}
+
+:root:where([data-tint])[data-skin="hola"][data-theme="dark"] .nav {
+  --neu-raised: -6px -6px 14px rgba(255, 255, 255, 0.035), 6px 6px 18px rgba(0, 0, 0, 0.65);
+  --neu-raised-sm: -3px -3px 8px rgba(255, 255, 255, 0.035), 3px 3px 10px rgba(0, 0, 0, 0.6);
+  --neu-pressed: inset 3px 3px 8px rgba(0, 0, 0, 0.7), inset -3px -3px 8px rgba(255, 255, 255, 0.04);
+  --line-control: #6e6e68;
+}
+
+:root:where([data-page="about"])[data-skin="hola"][data-theme="dark"] .nav:is(.is-over-whos, .is-over-band) {
+  background-color: var(--tone);
+  --surface: var(--tone);
+  --surface-alt: color-mix(in srgb, var(--tone) 94%, #2b2622);
+  --surface-raised: color-mix(in srgb, var(--tone) 55%, #ffffff);
+  --ink: #2b2622;
+  --ink-muted: color-mix(in srgb, #2b2622 80%, var(--tone));
+  --line: rgba(43, 38, 34, 0.2);
+  --line-control: rgba(43, 38, 34, 0.45);
+  --signal-solid: #2b2622;
+  --neu-raised: -6px -6px 14px #ffffff, 6px 6px 16px rgba(43, 38, 34, 0.12);
+  --neu-raised-sm: -3px -3px 8px #ffffff, 3px 3px 8px rgba(43, 38, 34, 0.12);
+  --neu-pressed: inset 3px 3px 7px rgba(43, 38, 34, 0.14), inset -3px -3px 7px #ffffff;
+  --ink-body: var(--ink-muted);
+  --ink-faint: var(--ink-muted);
+  --ink-head: var(--ink);
+  --hairline: var(--line);
+  --canvas: var(--surface);
+
+}
+
+/* ink mark on the alabaster bar */
+:root:where([data-page="about"])[data-skin="hola"][data-theme="dark"] .nav:is(.is-over-whos, .is-over-band) .bn-logo--on-dark {
+  display: none;
+}
+
+:root:where([data-page="about"])[data-skin="hola"][data-theme="dark"] .nav:is(.is-over-whos, .is-over-band) .bn-logo--on-light {
+  display: inline-block;
+}
+
+/* State_1: over Who's who the bar takes the section's electric blue. */
+:root:where([data-page="about"])[data-skin="hola"]:not([data-theme="dark"]) .nav.is-over-whos {
+  background-color: #2b2622;
+  --surface: #2b2622;
+  --surface-alt: color-mix(in srgb, #2b2622 92%, #f2f0ec);
+  --surface-raised: color-mix(in srgb, #2b2622 85%, #f2f0ec);
+  --ink: #f2f0ec;
+  --ink-muted: color-mix(in srgb, #f2f0ec 74%, #2b2622);
+  --line: rgba(255, 255, 255, 0.24);
+  --line-control: rgba(255, 255, 255, 0.3);
+  --signal-solid: #f2f0ec;
+  --neu-raised: -6px -6px 14px rgba(255, 255, 255, 0.035), 6px 6px 16px rgba(0, 0, 0, 0.6);
+  --neu-raised-sm: -3px -3px 8px rgba(255, 255, 255, 0.035), 3px 3px 8px rgba(0, 0, 0, 0.55);
+  --neu-pressed: inset 3px 3px 7px rgba(0, 0, 0, 0.55), inset -3px -3px 7px rgba(255, 255, 255, 0.04);
+
+  --ink-body: var(--ink-muted);
+  --ink-faint: var(--ink-muted);
+  --ink-head: var(--ink);
+  --hairline: var(--line);
+  --canvas: var(--surface);
+
+}
+
+/* white mark on the blue bar */
+:root:where([data-page="about"])[data-skin="hola"]:not([data-theme="dark"]) .nav.is-over-whos .bn-logo--on-light {
+  display: none;
+}
+
+:root:where([data-page="about"])[data-skin="hola"]:not([data-theme="dark"]) .nav.is-over-whos .bn-logo--on-dark {
+  display: inline-block;
+}
+
+[data-skin="hola"]:where([data-page="about"]) .nav {
+  --raised: var(--neu-raised);
+  --raised-sm: var(--neu-raised-sm);
+  --inset: var(--neu-pressed);
+}
+
+[data-skin="hola"]:where([data-tint]) .nav-links a {
+  transition: color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="hola"]:where([data-page="about"]) .nav-links a,
+  [data-skin="hola"]:where([data-page="about"]) .nav {
+    transition: none;
+  }
+}
+
+[data-skin="hola"]:where([data-page="work"], [data-page="services"], [data-page="contact"]) .nav {
+  --raised: var(--neu-raised);
+  --raised-sm: var(--neu-raised-sm);
+  --inset: var(--neu-pressed);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--line);
+  transition: background-color 500ms var(--hl-ease), border-color 500ms var(--hl-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="hola"]:where([data-page="work"]) .nav-links a,
+  [data-skin="hola"]:where([data-page="work"]) .nav {
+    transition: none;
+  }
+
+  [data-skin="hola"]:where([data-page="services"], [data-page="contact"]) .nav-links a,
+  [data-skin="hola"]:where([data-page="services"], [data-page="contact"]) .nav {
+    transition: none;
+  }
+}
+
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) .nav.is-over-dark {
+  --surface: #2b2622;
+  --surface-alt: color-mix(in srgb, #2b2622 92%, #f2f0ec);
+  --surface-raised: color-mix(in srgb, #2b2622 85%, #f2f0ec);
+  --ink: #f2f0ec;
+  --ink-soft: #f2f0ec;
+  --ink-muted: color-mix(in srgb, #f2f0ec 74%, #2b2622);
+  --line: rgba(242, 240, 236, 0.24);
+  --line-control: rgba(242, 240, 236, 0.3);
+  --signal-solid: #f2f0ec;
+  --neu-raised: -6px -6px 14px rgba(255, 255, 255, 0.035), 6px 6px 16px rgba(0, 0, 0, 0.6);
+  --neu-raised-sm: -3px -3px 8px rgba(255, 255, 255, 0.035), 3px 3px 8px rgba(0, 0, 0, 0.55);
+  --neu-pressed: inset 3px 3px 7px rgba(0, 0, 0, 0.55), inset -3px -3px 7px rgba(255, 255, 255, 0.04);
+
+  --ink-body: var(--ink-muted);
+  --ink-faint: var(--ink-muted);
+  --ink-head: var(--ink);
+  --hairline: var(--line);
+  --canvas: var(--surface);
+  /* drop panel background */
+  color: var(--ink);
+}
+
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) .nav.is-over-dark .bn-logo--on-light {
+  display: none;
+}
+
+:root:where([data-page="index"])[data-skin="hola"]:not([data-theme="dark"]) .nav.is-over-dark .bn-logo--on-dark {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin="hola"]:where([data-page="index"]) .nav {
+    transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), border-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-skin="hola"]:where([data-page="index"]) .nav :is(.nav-word, .nav-links a:not(.bn-btn), .nav-menu) {
+    transition: color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}

@@ -1,0 +1,193 @@
+@layer components {
+  .clients {
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+    border-block: 1px solid var(--hairline);
+  }
+
+  /* Wraps only when the label and button can't share a line (~320px phones),
+       so the button drops under the label instead of squeezing it onto two lines */
+  .clients-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-block-end: 2rem;
+  }
+
+  /* WCAG 2.2.2 — moving content needs a pause control (not just hover) */
+  .marquee-toggle {
+    padding: 0.5em 0.9em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-body);
+    border-radius: 999px;
+    box-shadow: var(--raised-sm);
+    cursor: pointer;
+    transition: transform var(--dur-move) var(--ease-out), box-shadow var(--dur-move) var(--ease-out);
+  }
+
+  .marquee-toggle:active {
+    transform: scale(0.97);
+    box-shadow: var(--inset);
+  }
+
+  .marquee-toggle[aria-pressed="true"] {
+    color: var(--ink);
+  }
+}
+
+/* Marquee: pause control (WCAG 2.2.2), binary counters between names */
+.clients-head .bn-label {
+  margin: 0;
+}
+
+.marquee-toggle.bn-btn {
+  min-block-size: 44px;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.marquee-toggle[aria-pressed="true"] {
+  box-shadow: var(--neu-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-toggle {
+    display: none;
+  }
+}
+
+[data-skin="hola"] .clients {
+  border-block: 0;
+  padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+  overflow-x: clip;
+}
+
+[data-skin="hola"] .hl-glass-wrap {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 2px;
+}
+
+/* pill runs almost edge to edge; 2px keeps its rounded ends just inside the viewport */
+[data-skin="hola"] .hl-glass-bed {
+  position: absolute;
+  inset: 64px 96px;
+  z-index: 0;
+  --px: var(--signal-solid);
+}
+
+[data-skin="hola"] .hl-glass {
+  position: relative;
+  z-index: 1;
+  border-radius: 999px;
+  /* pill */
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+
+[data-skin="hola"] .clients-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  /* row gap (wrapped) · label ↔ pause: 2rem (was 1rem) */
+  margin-block: 0 2rem;
+  padding-block: 0;
+}
+
+[data-skin="hola"] .hl-glass {
+  padding-block: 40px;
+  padding-inline: 48px;
+}
+
+/* inline: keeps the names inside the pill's straight run, clear of its rounded ends */
+[data-skin="hola"] .hl-glass .bn-marquee {
+  padding-block: 0;
+}
+
+@media (width < 40rem) {
+  [data-skin="hola"] .hl-glass-wrap {
+    padding-inline: 2px;
+  }
+
+  [data-skin="hola"] .hl-glass {
+    padding-inline: 28px;
+  }
+
+  [data-skin="hola"] .hl-glass-bed {
+    inset: 32px 24px;
+  }
+
+  [data-skin="hola"] .hl-glass-bed .hl-px--tl {
+    scale: 0.6;
+    transform-origin: 100% 100%;
+  }
+
+  [data-skin="hola"] .hl-glass-bed .hl-px--br {
+    scale: 0.6;
+    transform-origin: 0 0;
+  }
+}
+
+/* State_1: milky cream glass, white rim, warm grey drop */
+:root[data-skin="hola"]:not([data-theme="dark"]) .hl-glass {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hl-white) 50%, transparent), color-mix(in srgb, var(--hl-paper) 22%, transparent));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--hl-white) 75%, transparent),          /* rim */
+    inset 0 1px 0 var(--hl-white),                                   /* top light */
+    0 2px 6px color-mix(in srgb, var(--hl-black) 5%, transparent),                     /* contact */
+    0 28px 56px -20px color-mix(in srgb, var(--hl-black) 22%, transparent);
+  /* lift */
+}
+
+/* State_0: clear cream tint on blue, light rim, deep blue drop */
+:root[data-skin="hola"][data-theme="dark"] .hl-glass {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hl-cream) 14%, transparent), color-mix(in srgb, var(--hl-cream) 4%, transparent));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--hl-white) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--hl-white) 45%, transparent),
+    0 2px 6px color-mix(in srgb, var(--hl-glow-lo) 25%, transparent),
+    0 28px 56px -20px color-mix(in srgb, var(--hl-glow-lo) 70%, transparent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-skin="hola"]:not([data-theme="dark"]) .hl-glass {
+    background: color-mix(in srgb, var(--hl-paper) 94%, transparent);
+  }
+
+  :root[data-skin="hola"][data-theme="dark"] .hl-glass {
+    background: color-mix(in srgb, var(--hl-electric-700) 94%, transparent);
+  }
+}
+
+[data-skin="hola"] #clients-title {
+  text-align: center;
+}
+
+/* Small screens: the label's row (.clients-head) is the container; under
+   40rem the State_0 label turns white (7.1:1 on the electric ground, AA at
+   11px). State_1 keeps its colour: white on cream would be ~1.1:1. */
+[data-skin="hola"] .clients-head {
+  container: clients-head / inline-size;
+}
+
+[data-skin="hola"] #clients-title {
+  display: inline-block;
+  padding: 0 2px;
+  font: 400 11px/22px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  background: #2b2622;
+  color: #ffffff;
+}
+
+:root[data-skin="hola"][data-theme="dark"] #clients-title {
+  background: #67fd5a;
+  color: #2b2622;
+}

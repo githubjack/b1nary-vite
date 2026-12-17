@@ -1,41 +1,33 @@
-
-import './App.css'
-import 'lenis/dist/lenis.css'
-import Lenis from 'lenis'
-import Aside from './components/Aside/Aside'
-import Nav from './components/Nav/Nav'
-import Home from './pages/Home'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import Cursor from './components/shared/Cursor/Cursor'
+import Footer from './components/shared/Footer/Footer'
+import Nav from './components/shared/Nav/Nav'
+import { usePage } from './assets/ts/usePage'
+import { useScrollToHash } from './assets/ts/useScrollToHash'
 import About from './pages/About'
-import Services from './pages/Services'
 import Contact from './pages/Contact'
-import { Routes, Route } from 'react-router-dom'
-import Footer from './components/Footer/Footer'
+import Index from './pages/Index'
+import Services from './pages/Services'
+import Work from './pages/Work'
 
+export default function App() {
+  const page = usePage()
+  useScrollToHash()
 
-function App() {
-// Initialize Lenis
-const lenis = new Lenis({
-  autoRaf: true,
-});
-
-// Listen for the scroll event and log the event data
-lenis.on('scroll', (e) => {
-  console.log(e);
-});
   return (
-    <div className='layout'>
+    <>
+      <a className="u-skip-link" href="#main">Skip to content</a>
+      <Nav page={page} />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Index />} />
         <Route path="/about" element={<About />} />
+        <Route path="/work" element={<Work />} />
         <Route path="/services" element={<Services />} />
         <Route path="/contact" element={<Contact />} />
-        {/* Add more routes as needed */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <Nav />
-      <Footer />
-      <Aside />
-    </div>
+      <Footer page={page} />
+      <Cursor />
+    </>
   )
 }
-
-export default App

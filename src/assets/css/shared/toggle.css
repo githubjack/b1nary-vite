@@ -1,0 +1,93 @@
+:root[data-switch-to="0"]::view-transition-new(root) {
+  animation: bn-wipe-0 var(--dur-scene) var(--ease-out);
+}
+
+:root[data-switch-to="1"]::view-transition-new(root) {
+  animation: bn-wipe-1 var(--dur-scene) var(--ease-out);
+}
+
+/* Bit toggle */
+.bn-toggle {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-lg);
+  color: inherit;
+  font: 400 11px/22px var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}
+
+.bn-toggle__side {
+  color: var(--ink-muted);
+  transition: color var(--dur-move) var(--bn-ease), font-weight var(--dur-flip);
+}
+
+.bn-toggle__track {
+  position: relative;
+  width: 64px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  box-shadow: var(--neu-pressed), inset 0 0 0 1px var(--line-control);
+}
+
+.bn-toggle__knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--neu-raised-sm);
+  transition: transform var(--dur-move) var(--bn-ease), background var(--dur-move) var(--bn-ease);
+}
+
+.bn-toggle__knob::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: inherit;
+  background: var(--line-control);
+  transition: background var(--dur-move);
+}
+
+.bn-toggle[aria-checked="false"] .bn-toggle__side:first-child,
+.bn-toggle[aria-checked="true"] .bn-toggle__side:last-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.bn-toggle[aria-checked="true"] .bn-toggle__knob {
+  transform: translateX(36px);
+}
+
+.bn-toggle[aria-checked="true"] .bn-toggle__knob::after {
+  background: var(--signal-solid);
+  box-shadow: 0 0 8px var(--signal-solid);
+}
+
+.bn-toggle:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.theme-toggle .bn-toggle__side {
+  min-inline-size: 1ch;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes bn-wipe-0 { from { clip-path: inset(0 100% 0 0); } }
+
+@keyframes bn-wipe-1 { from { clip-path: inset(0 0 0 100%); } }

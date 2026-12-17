@@ -1,0 +1,191 @@
+/* Section header */
+.bn-section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-4xl);
+  align-items: end;
+}
+
+.bn-section-head__title {
+  margin: var(--space-md) 0 0;
+  font: 700 44px/1 var(--font-display);
+}
+
+.bn-section-head__body {
+  margin: 0;
+  font: 400 13px/22px var(--font-mono);
+  color: var(--ink-muted);
+  max-width: 44ch;
+}
+
+@layer components {
+  [data-split] .split-a {
+    transform: translateY(calc(var(--s, 0) * 3rem));
+  }
+
+  [data-split] .split-b {
+    transform: translateY(calc(var(--s, 0) * 7rem));
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    [data-split] :is(.split-a, .split-b) {
+      transform: none;
+    }
+  }
+}
+
+/* 1. SHARED
+   Type: weights and tracking from tokens.json type styles */
+.bn-section-head__title {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.bn-section-head__title {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+/* The live bit — replaces the green full stop (green text fails on paper) */
+.hero-bit {
+  display: inline-block;
+  inline-size: 0.16em;
+  block-size: 0.16em;
+  margin-inline-start: 0.04em;
+  border-radius: var(--radius-sm);
+  background: var(--signal-solid);
+  vertical-align: baseline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bit {
+    animation: bn-cursor 1.1s steps(1) infinite;
+  }
+}
+
+/* Section header: the README asks consumers to collapse under 768px */
+.bn-section-head {
+  margin-block-end: var(--space-5xl);
+}
+
+@media (width < 48rem) {
+  .bn-section-head {
+    grid-template-columns: 1fr;
+    gap: var(--space-3xl);
+  }
+}
+
+/* Section head — title left, binary-numbered label right */
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-block-end: var(--space-3xl);
+}
+
+.sec-head__title {
+  margin: 0;
+  font: 700 var(--fs-h2)/0.95 var(--font-display);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.sec-head__label {
+  margin: 0;
+  padding-block-end: 0.4em;
+  text-align: end;
+}
+
+@media (width < 48rem) {
+  .sec-head {
+    flex-direction: column;
+  }
+
+  .sec-head__label {
+    text-align: start;
+  }
+}
+
+/* Status signals — one meaning each
+   The blinking bit belongs to the home hero only; on inner pages it holds
+   still. The green dot marks real state (availability, footer "State: 1"),
+   not labels, and drops its glow so it reads as a flat indicator. */
+:where([data-tint]) .hero-bit {
+  animation: none;
+}
+
+[data-skin="hola"]:where([data-page="index"]) .hl-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+@supports not (-webkit-text-stroke: 1px) {
+  [data-skin="hola"]:where([data-page="index"]) .hl-outline {
+    color: var(--ink);
+  }
+}
+
+/* Type — giant uppercase display, outline section titles */
+[data-skin="hola"] .sec-head {
+  align-items: end;
+}
+
+[data-skin="hola"]:where([data-page="about"]) .sec-head__title {
+  font-weight: 800;
+  font-size: clamp(3.5rem, 1.5rem + 7.5vw, 8rem);
+  /* → 128px */
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  /* A/B: title case, set in the source */
+  /* outline type */
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+@supports not (-webkit-text-stroke: 1px) {
+  [data-skin="hola"]:where([data-page="about"]) .sec-head__title {
+    color: var(--ink);
+  }
+}
+
+/* Outlined letters in the giant titles: the -0.04em tracking tucks the
+   neighbours over the outline (the W and r cut into the o of "Work").
+   A little room either side keeps the whole stroke visible. */
+[data-skin="hola"]:where([data-page="about"], [data-page="work"]) .sec-head__title .hl-outline {
+  margin-inline: 0.06em;
+}
+
+[data-skin="hola"]:where([data-page="work"], [data-page="services"], [data-page="contact"]) .sec-head__title {
+  font-weight: 800;
+  font-size: clamp(3.5rem, 1.5rem + 7.5vw, 8rem);
+  /* 56 → 128px */
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  /* A/B: title case, as set in the source */
+  color: var(--ink);
+}
+
+[data-skin="hola"]:where([data-page="work"], [data-page="services"]) .sec-head__title .hl-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+@supports not (-webkit-text-stroke: 1px) {
+  [data-skin="hola"]:where([data-page="work"], [data-page="services"]) .sec-head__title .hl-outline {
+    color: var(--ink);
+  }
+}
+
+/* tuned 2026-12-14 (was 3rem / 7rem) */
+[data-skin="hola"] [data-split] .split-a {
+  transform: translateY(calc(var(--s, 0) * var(--split-a)));
+}
+
+[data-skin="hola"] [data-split] .split-b {
+  transform: translateY(calc(var(--s, 0) * var(--split-b)));
+}

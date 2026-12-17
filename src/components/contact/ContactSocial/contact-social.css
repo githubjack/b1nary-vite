@@ -1,0 +1,70 @@
+/* Elsewhere — horizontal social row */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-block-start: var(--space-5xl);
+  padding-block-start: var(--space-2xl);
+  border-block-start: 1px solid var(--line);
+}
+
+.social__label {
+  color: var(--ink-muted);
+}
+
+.social__list {
+  display: flex;
+  gap: var(--space-xl);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social__link {
+  display: grid;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  background: var(--surface-raised);
+  box-shadow: var(--neu-raised-sm);
+  transition: box-shadow var(--dur-move) var(--bn-ease), transform var(--dur-flip) var(--bn-ease);
+}
+
+.social__link:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--neu-raised);
+}
+
+.social__link:active {
+  transform: translateY(0);
+  box-shadow: var(--neu-pressed);
+}
+
+.social__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.social__icon {
+  inline-size: 22px;
+  block-size: 22px;
+  fill: currentColor;
+}
+
+.social__icon--pixel {
+  shape-rendering: crispEdges;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social__link {
+    transition: none;
+  }
+
+  .social__link:hover {
+    transform: none;
+  }
+}

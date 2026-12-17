@@ -1,0 +1,55 @@
+@layer components {
+  /* Reveal (IntersectionObserver) */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity var(--dur-scene) var(--ease-out), transform var(--dur-scene) var(--ease-out);
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+      transform: none;
+    }
+  }
+}
+
+.hl-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.06em;
+  margin-block: -0.06em -0.24em;
+}
+
+/* 0.18em below the line: room for descenders (the j in Projects) */
+.hl-w__in {
+  display: inline-block;
+  padding-block-end: 0.18em;
+}
+
+.hl-word {
+  white-space: nowrap;
+}
+
+.js .hl-split .hl-w__in {
+  transform: translateY(105%);
+  transition: transform 500ms var(--hl-ease) calc(var(--w, 0) * 40ms);
+}
+
+.js .hl-split.is-in .hl-w__in {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hl-split .hl-w__in {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,13 @@
+.cf-lede {
+  font: 600 clamp(1.375rem, 1.1rem + 1vw, 1.875rem)/1.2 var(--font-display);
+  color: var(--ink) !important;
+}
+
+/* Intro line: Hola uppercase at contact.css's size (it sits in the narrow
+   intro column); contact.css already forces it to full ink. */
+[data-skin="hola"] .cf-lede {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}

@@ -1,14 +1,48 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skin="hola" data-page="index" data-theme="light" class="js">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://kit.fontawesome.com/3de667b782.js" crossorigin="anonymous"></script>
-    <title>Vite + React + TS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Binary — Build without compromise</title>
+    <meta name="description" content="Binary — bespoke web design and digital identity for brands that demand excellence. Stunning aesthetics and flawless engineering, without the trade-off." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/src/assets/fonts/PlusJakartaSans-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      /* Theme and page on <html> before first paint, so nothing flashes.
+         Kept in step by ThemeToggle.tsx and usePage.ts. */
+      (() => {
+        const root = document.documentElement
+        let saved = null
+        try { saved = localStorage.getItem('binary-theme') } catch {}
+        root.dataset.theme = saved ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        const page = location.pathname.split('/')[1]
+        if (['about', 'work', 'services', 'contact'].includes(page)) {
+          root.dataset.page = page
+          root.setAttribute('data-tint', '')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript><p>Binary needs JavaScript to run. You can always write to <a href="mailto:hello@b1nary.xyz">hello@b1nary.xyz</a>.</p></noscript>
+
+    <!-- Netlify reads these at deploy time to set the forms up. The real ones are
+         ContactForm.tsx and ServicesJournal.tsx: keep the field names the same. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="company" hidden>
+      <input type="hidden" name="enquiry-type" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="checkbox" name="services" value="all" />
+      <textarea name="message"></textarea>
+      <input type="text" name="company" />
+    </form>
+    <form name="journal" data-netlify="true" netlify-honeypot="company" hidden>
+      <input type="email" name="email" />
+      <input type="text" name="topic" />
+      <input type="text" name="company" />
+    </form>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
