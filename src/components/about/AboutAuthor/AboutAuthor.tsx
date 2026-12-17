@@ -2,7 +2,7 @@ import Reveal from '../../shared/Reveal/Reveal'
 import './about-author.css'
 
 const SKILLS = [
-  { label: 'Hard skills', items: ['Branding & design', 'UX research & design', 'Interface design', 'Motion design', 'HTML, CSS & JavaScript', 'Accessibility (WCAG 2.2)', 'Performance'] },
+  { label: 'Hard skills', items: ['Branding & design', 'UX research & design', 'Interface design', 'Motion design', 'HTML, CSS, TypeScript [React]', 'Accessibility (WCAG 2.2)', 'Performance'] },
   { label: 'Soft skills', items: ['Clear writing', 'Workshop facilitation', 'Editorial judgement', 'Calm under deadlines', 'Mentoring & feedback', 'Saying no to the wrong features'] },
 ]
 

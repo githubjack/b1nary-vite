@@ -19,7 +19,7 @@ export default function AboutIntro() {
         </Reveal>
         <Reveal className="page-body about-lede">
           <p>
-            Every page is built by hand in plain HTML, CSS and JavaScript, then checked by a small crew of specialist agents that hold the craft to a standard:
+            Every page is built by hand using HTML, CSS, TypeScript [React], then checked by a small crew of specialist agents that hold the craft to a standard:
             how things move, how they read and how they hold up. One person makes the calls; the agents make sure nothing slips.
           </p>
         </Reveal>
