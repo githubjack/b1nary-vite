@@ -2,7 +2,6 @@ import artbipThumb from '../../../assets/images/thumbs/00-original.jpg'
 import aceThumb from '../../../assets/images/thumbs/01-system.jpg'
 import ryzosensThumb from '../../../assets/images/thumbs/02-state-0.jpg'
 import thaiSchoolThumb from '../../../assets/images/thumbs/03-editorial.jpg'
-import modernTintThumb from '../../../assets/images/thumbs/modern-tint.jpg'
 
 export type Project = {
   id: string
@@ -19,8 +18,7 @@ export type Project = {
   alt: string
 }
 
-/* Requirements and constraints for the first four projects are placeholder
-   copy, carried over from the reference page. */
+/* Requirements and constraints are placeholder copy, carried over from the reference page. */
 export const PROJECTS: Project[] = [
   {
     id: 'artbip',
@@ -92,22 +90,5 @@ export const PROJECTS: Project[] = [
     mockup: '/mockups/03-editorial-index.html',
     thumb: thaiSchoolThumb,
     alt: 'Thai School — early learning education, first screen',
-  },
-  {
-    id: 'modern-tint',
-    label: '100 — modern tint · 2026',
-    title: 'Binary · Modern tint',
-    facts: [
-      ['Sector', 'Studio · Paper-tone study'],
-      ['Tech stack', 'HTML · CSS · oklch · Vanilla JS'],
-      ['Problem', 'Off-white is never just off-white. Each paper tone shifts how the ink, signal and shadows read.'],
-      ['Solution', 'A live paper-tone picker that retints the whole system in place, used to choose the tone the inner pages now ship with.'],
-      ['Duration', '4 days'],
-    ],
-    requirements: 'Five named tones; shadows and lines derived from the paper, not fixed.',
-    constraints: 'Every tone must keep body text at AA contrast.',
-    mockup: '/mockups/modern-tint-index.html',
-    thumb: modernTintThumb,
-    alt: 'Binary · Modern tint — landing page, first screen past the intro',
   },
 ]
